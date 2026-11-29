@@ -19,7 +19,7 @@ my $ROOT = abs_path(dirname(abs_path($0)) . '/..');
 my $BASE = 'https://moshowgame.github.io/IT-English-Learning-System/';
 
 my %NAVKEY = (ba => 'ba', developer => 'developer', 'tech-lead' => 'tech-lead',
-              architect => 'architect', pm => 'pm', itso => 'itso',
+              architect => 'architect', fde => 'fde', pm => 'pm', itso => 'itso',
               'senior-manager' => 'senior-manager', business => 'business');
 
 my %INDEX_DESC = (
@@ -27,6 +27,7 @@ my %INDEX_DESC = (
     'developer'      => 'Practical English for HSBC Developers: standups, code reviews, production incidents, cross-timezone collaboration. 20 bilingual scenario articles.',
     'tech-lead'      => 'Practical English for HSBC Tech Leads: sprint planning, mentoring, technical decisions, deadline pushback. 20 bilingual scenario articles.',
     'architect'      => 'Practical English for HSBC Architects: design reviews, ADRs, NFR workshops, CTO conversations. 20 bilingual scenario articles.',
+    'fde'            => 'Practical English for Forward Deployed Engineers: AI usage discussions, prompt engineering, agent skills, AI hackathons and POC demos. 7 bilingual scenario articles.',
     'pm'             => 'Practical English for HSBC Project Managers: SteerCo updates, RAID logs, escalations, regulatory programmes. 20 bilingual scenario articles.',
     'itso'           => 'CyberSecurity & IAM English for HSBC: incident response, PCI-DSS/GDPR audits, access management, regulator conversations. 20 bilingual scenario articles.',
     'senior-manager' => 'Executive English for HSBC Senior Managers: SteerCo decks, board papers, strategy, succession and difficult conversations. 20 bilingual scenario articles.',

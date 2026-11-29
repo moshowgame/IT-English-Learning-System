@@ -4,7 +4,7 @@
 (function () {
     'use strict';
 
-    var KNOWN_TOP_DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'pm',
+    var KNOWN_TOP_DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'fde', 'pm',
                           'itso', 'senior-manager', 'business', 'scenarios', 'assets'];
 
     /* ---------- Header: collapse role links into one dropdown ---------- */
@@ -12,10 +12,10 @@
         var nav = document.querySelector('.site-header .navbar-nav');
         if (!nav || nav.querySelector('.nav-roles')) return;
 
-        var ROLE_DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'pm',
+        var ROLE_DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'fde', 'pm',
                          'itso', 'senior-manager', 'business'];
         var LABELS = { ba: 'BA', developer: 'Developer', 'tech-lead': 'Tech Lead',
-                       architect: 'Architect', pm: 'PM', itso: 'CyberSecurity',
+                       architect: 'Architect', fde: 'FDE', pm: 'PM', itso: 'CyberSecurity',
                        'senior-manager': 'Senior Manager', business: 'Business' };
         var dirPattern = new RegExp('\\/(' + ROLE_DIRS.join('|') + '|scenarios)(\\/|$)');
 

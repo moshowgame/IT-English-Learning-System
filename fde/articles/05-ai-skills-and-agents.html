@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 5: Skills and Agents in Practice Skill 的使用与 Agent | FDE English</title>
+    <meta name="description" content="Skills and Agents in Practice Skill 的使用与 Agent — 🔴 Packaging reusable instructions and tools into skills; when a skill beats a plain prompt; a live agent demo for release-note generation; governance and review gates. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <link rel="canonical" href="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/05-ai-skills-and-agents.html">
+    <meta name="theme-color" content="#002855">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Article 5: Skills and Agents in Practice Skill 的使用与 Agent | FDE English">
+    <meta property="og:description" content="Skills and Agents in Practice Skill 的使用与 Agent — 🔴 Packaging reusable instructions and tools into skills; when a skill beats a plain prompt; a live agent demo for release-note generation; governance and review gates. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <meta property="og:url" content="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/05-ai-skills-and-agents.html">
+    <meta property="og:site_name" content="IT English Learning System">
+    <meta property="og:locale" content="en_US">
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/common.css"></head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="brand-mark">IT</span>
+                <span>English Learning System</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../ba/index.html">BA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../developer/index.html">Developer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../tech-lead/index.html">Tech Lead</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../architect/index.html">Architect</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../../fde/index.html">FDE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../pm/index.html">PM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../itso/index.html">CyberSecurity</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../senior-manager/index.html">Senior Manager</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../business/index.html">Business</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../scenarios/index.html">Scenarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<div class="breadcrumb-bar">
+    <div class="container">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.html">FDE</a></li>
+                <li class="breadcrumb-item active">5 · Skills and Agents in Practice</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <h1>Skills and Agents in Practice</h1>
+        <p class="subtitle">Article 5 · Module 1: FDE 与 AI 工作方式 · FDE English</p>
+        <div class="meta">
+            <span>⏱ 12 min read</span>
+            <span>🔴 Advanced</span>
+            <span>🧩 Prompt → skill → agent: packaging, demoing and governing reusable AI assets</span>
+        </div>
+    </section>
+
+    <!-- Scenario -->
+    <section class="article-section">
+        <h2>1. Scenario 场景背景</h2>
+        <p>
+            It is <strong>Friday morning, 10:00 AM HKT</strong>, and Wei is running the next step of the
+            team's AI learning curve: after the prompt session in Article 4, the natural question in the
+            squad chat was <em>"is there something above a prompt?"</em> Today's answer has two layers —
+            <strong>skills</strong> (packaged instructions plus tools, reusable across sessions) and
+            <strong>agents</strong> (AI that plans and executes multi-step work using those skills).
+            Remember Tom's parked idea from the brainstorm — the release-note generator? It's back, and
+            this time it walks out of the room as a working demo.
+        </p>
+        <p>
+            周五早上 10:00（香港时间），Wei 主持团队 AI 学习曲线的下一课：第 4 篇的提示词分享之后，小组群里
+            最自然的问题是——<em>"提示词之上还有什么？"</em>今天的答案有两层——<strong>Skill</strong>
+            （打包好的指令加工具，可跨会话复用）和 <strong>Agent</strong>（会用这些 Skill 规划并执行多步
+            工作的 AI）。还记得头脑风暴里 Tom 被挂起的点子——发布说明生成器吗？它回来了，而且这次要以能跑的
+            演示走出会议室。
+        </p>
+        <p>
+            The conceptual ladder matters in banking English: a <strong>prompt</strong> is a one-off
+            instruction; a <strong>skill</strong> is a reusable asset with a name, an owner and a review;
+            an <strong>agent</strong> is the executor that chains skills together — and therefore the thing
+            that needs the most governance. Getting the ladder right is what lets you say "this is safe
+            to automate" with a straight face in front of Risk.
+        </p>
+        <p>
+            这个概念阶梯在银行语境里很重要：<strong>提示词</strong>是一次性指令；<strong>Skill</strong>
+            是有名字、有负责人、有评审的可复用资产；<strong>Agent</strong>是把 Skill 串起来的执行者——
+            因此也是治理要求最高的东西。把阶梯说对，你才能在 Risk 面前一脸严肃地说出"这个可以安全自动化"。
+        </p>
+        <p>
+            The cast: <strong>Wei</strong> (FDE, demoing), <strong>Tom</strong> (Senior Engineer — and the
+            idea's original author), <strong>Sarah</strong> (Delivery Manager), <strong>Priya</strong>
+            (Operations interface, who signs release communications today).
+        </p>
+        <p>
+            出场人物：<strong>Wei</strong>（FDE，演示）、<strong>Tom</strong>（高级工程师——点子的原作者）、
+            <strong>Sarah</strong>（交付经理）、<strong>Priya</strong>（运营对接人，今天负责签发发布沟通）。
+        </p>
+    </section>
+
+    <!-- Dialogue -->
+    <section class="article-section">
+        <h2>2. Dialogue 英文对话</h2>
+
+        <h3>🕐 10:00 AM HKT — Prompt vs Skill vs Agent 三个层级的区别</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Before the demo — <em>what exactly is a "skill" versus a long prompt?</em> Because from where I sit, they both look like instructions in a text box.</span><span class="cn">演示之前先问清楚——<em>"skill"和一条很长的提示词到底差在哪？</em>因为在我这边看，它们都像文本框里的一段指令。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Three differences. <em>A skill is packaged instructions plus tools, reusable across sessions</em> — it has a name, a version and an owner, like a mini-library. A prompt is a one-off: brilliant in your notebook, invisible to everyone else. And a skill can <em>invoke tools</em> — read the repo, query the ticket system — which a plain text prompt can't do on its own.</span><span class="cn">三个区别。<em>Skill 是打包好的指令加工具，可跨会话复用</em>——它有名字、有版本、有负责人，像一个小型库。提示词是一次性的：在你的笔记本里精彩，在别人那里隐形。而且 skill 可以<em>调用工具</em>——读代码库、查工单系统——这是纯文本提示词自己做不到的。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">So when does a skill actually beat a plain prompt? I don't want to build machinery around tasks that are fine as one-offs.</span><span class="cn">那什么时候 skill 真的胜过普通提示词？我不想给本来一次性就能搞定的事搭一堆机器。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en"><em>If the task repeats with a stable format, reach for a skill.</em> Three tests: does it recur weekly or more? Is the output format fixed by a downstream consumer? Does it need a tool — repo, tickets, calendar? Two yeses minimum. Release notes pass all three, which is why I built the demo around them — your parked idea, Tom, credited in the README.</span><span class="cn"><em>如果任务重复且格式稳定，就该用 skill。</em>三个判据：是否每周或更频繁地发生？输出格式是否被下游消费方固定？是否需要工具——代码库、工单、日历？至少两个"是"。发布说明三条全中，所以我就拿它做了演示——Tom 的挂起点子，README 里记了原创者。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Then show us the whole chain — where does the agent fit?</span><span class="cn">那就把整条链展示出来——agent 在哪里？</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">The <strong>agent</strong> is the executor: it plans the steps and calls the skills. Here it runs two skills — <em>change-extraction</em> reads the merged commits and linked tickets and drafts the raw change list; <em>bank-tone-formatting</em> rewrites that draft into the approved release-note structure and register. Live run, this week's actual release scope, synthetic ticket data where the queue touches client names.</span><span class="cn"><strong>Agent</strong> 是执行者：它规划步骤、调用 skill。这里它跑两个 skill——<em>变更抽取</em>读取已合并的提交和关联工单，起草原始变更清单；<em>银行语气格式化</em>把草稿改写成获批的发布说明结构和语域。现场跑，用本周真实的发布范围，队列里碰到客户姓名的地方用合成工单数据。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">It's fast — but I can see one bullet claiming a fix for a ticket that we <em>deferred</em> on Tuesday. <em>What stops a wrong line from reaching the release comms?</em></span><span class="cn">很快——但我看到有一条 bullet 声称修复了一张我们周二<em>延后</em>处理的工单。<em>什么能拦住错误的条目进入发布沟通？</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Good catch, and the answer is built into the skill, not bolted on afterwards: <em>every bullet must cite a ticket ID that exists in the release scope.</em> The extraction skill cross-checks each line against the merged-scope list and drops anything it can't ground — and anything it's unsure about gets flagged, not silently kept. The deferred ticket you spotted was from the draft <em>before</em> that guardrail; v1.2 filters it out.</span><span class="cn">抓得好，而且答案内置在 skill 里、不是事后加装：<em>每一条都必须引用发布范围内真实存在的工单号。</em>抽取 skill 会把每一行和合并范围清单交叉核对，落不了地的直接丢弃——拿不准的会被标记，而不是悄悄保留。你发现的那条延后工单来自加护栏<em>之前</em>的草稿；v1.2 会把它过滤掉。</span></span>
+            </div>
+        </div>
+
+        <h3>🕐 10:25 AM HKT — Governance and Adoption Boundaries 治理与推广边界</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Now the questions Risk will ask us in two weeks, so let's answer them first. <em>Who approves a skill, where does it live, and who is accountable for its output?</em></span><span class="cn">现在先把 Risk 两周后会问的问题答了。<em>谁审批 skill？它放在哪里？它的产出由谁负责？</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Skills live in the team repo under <code>/skills</code>, and <em>they're reviewed like code — pull request, two eyes, then merge</em>. Versioned, with a changelog, same discipline as the prompt library. Accountability stays human: <em>the agent drafts; the release manager signs off</em> — Priya's signature, not the model's, goes on the release comms.</span><span class="cn">Skill 放在团队仓库的 <code>/skills</code> 下，<em>像代码一样评审——提 PR、双人复核、再合并</em>。带版本和变更说明，和提示词库同一套纪律。责任仍在人：<em>agent 负责起草，发布经理负责签发</em>——发布沟通上签的是 Priya 的名字，不是模型的。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Then let me put the boundary on the other side: <em>when should we NOT use an agent?</em> Because a demo this smooth invites over-reach.</span><span class="cn">那我把边界画在另一侧：<em>什么时候不该用 agent？</em>因为演示越顺滑，越容易过度延伸。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en"><em>Agents are for mechanical, multi-step, well-specified flows</em> — extract, cross-check, format, draft. <em>Anything that needs judgement about people is not an agent job</em>: deciding a deferred ticket's wording to soften a client conversation, ranking which incident gets escalated, anything with a person's reputation in the balance. There, AI drafts at most, and a human owns the decision.</span><span class="cn"><em>Agent 适合机械、多步、边界清晰的任务</em>——抽取、交叉核对、格式化、起草。<em>需要对"人"做判断的事，不该交给 agent</em>：为安抚客户而斟酌延后工单的措辞、决定哪个事故该升级、任何拿别人的声誉做赌注的事。这些场景 AI 至多做草稿，决定权在人。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">From my seat the maths is simple: release notes used to cost me half a day of digging through tickets and commits — <em>now it's twenty minutes of review</em>, and the review is the part I should be doing anyway. I'll sign v1.2 today with the citation guardrail noted.</span><span class="cn">从我的角度算账很简单：发布说明以前要花我半天翻工单和提交记录——<em>现在二十分钟评审</em>，而且评审本来就是我该做的事。今天我就签 v1.2，并把引用护栏记录在案。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Then let's institutionalise it: Wei, document the pattern — <em>skill card, guardrails, review gate</em> — and present it at next month's community of practice. And start with the rule that pays for itself: <em>one skill that pays for itself within a week</em> gets built next; everything else waits in the backlog with a score.</span><span class="cn">那就把它制度化：Wei，把模式写成文档——<em>skill 卡、护栏、评审关卡</em>——拿到下个月的实践社区分享。并从回本最快的规则做起：<em>一周内能回本的 skill</em> 优先建设；其余带着评分在 backlog 排队。</span></span>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-title">📋 Prompt → Skill → Agent Ladder 提示词→Skill→Agent 阶梯</div>
+            <ul>
+                <li><strong>Prompt:</strong> one-off text. Great for exploration; dies with the chat session. — 提示词：一次性文本，适合探索，随会话消亡。</li>
+                <li><strong>Skill:</strong> named, versioned, owned instructions + optional tools. Built when a task repeats with a stable format. — Skill：有名字/版本/负责人的指令+工具包，任务重复且格式稳定时构建。</li>
+                <li><strong>Agent:</strong> plans and chains skills for mechanical, multi-step flows — with the heaviest governance: review gates, citations, human sign-off. — Agent：为机械多步流程编排 skill——治理最重：评审关卡、引用、人工签发。</li>
+            </ul>
+            <p>Climb the ladder only as far as the task justifies — every extra rung costs governance. 阶梯只爬到任务配得上的那一层——每多一层，治理成本翻一档。</p>
+        </div>
+    </section>
+
+    <!-- Translation -->
+    <section class="article-section">
+        <h2>3. Full Chinese Translation 对话完整中文翻译</h2>
+        <div class="translation-block">
+            <div class="label">🀄 完整中文翻译 · Full Chinese Translation</div>
+            <p><strong>10:00 三个层级的区别 —</strong> Tom：演示之前先问清楚——"skill"和一条很长的提示词到底差在哪？因为在我这边看，它们都像文本框里的一段指令。Wei：三个区别。Skill 是打包好的指令加工具，可跨会话复用——它有名字、有版本、有负责人，像一个小型库。提示词是一次性的：在你的笔记本里精彩，在别人那里隐形。而且 skill 可以调用工具——读代码库、查工单系统——这是纯文本提示词自己做不到的。Tom：那什么时候 skill 真的胜过普通提示词？我不想给本来一次性就能搞定的事搭一堆机器。Wei：如果任务重复且格式稳定，就该用 skill。三个判据：是否每周或更频繁地发生？输出格式是否被下游消费方固定？是否需要工具——代码库、工单、日历？至少两个"是"。发布说明三条全中，所以我就拿它做了演示——Tom 的挂起点子，README 里记了原创者。Sarah：那就把整条链展示出来——agent 在哪里？Wei：Agent 是执行者：它规划步骤、调用 skill。这里它跑两个 skill——变更抽取读取已合并的提交和关联工单，起草原始变更清单；银行语气格式化把草稿改写成获批的发布说明结构和语域。现场跑，用本周真实的发布范围，队列里碰到客户姓名的地方用合成工单数据。Priya：很快——但我看到有一条 bullet 声称修复了一张我们周二延后处理的工单。什么能拦住错误的条目进入发布沟通？Wei：抓得好，而且答案内置在 skill 里、不是事后加装：每一条都必须引用发布范围内真实存在的工单号。抽取 skill 会把每一行和合并范围清单交叉核对，落不了地的直接丢弃——拿不准的会被标记，而不是悄悄保留。你发现的那条延后工单来自加护栏之前的草稿；v1.2 会把它过滤掉。</p>
+            <p><strong>10:25 治理与推广边界 —</strong> Sarah：现在先把 Risk 两周后会问的问题答了。谁审批 skill？它放在哪里？它的产出由谁负责？Wei：Skill 放在团队仓库的 /skills 下，像代码一样评审——提 PR、双人复核、再合并。带版本和变更说明，和提示词库同一套纪律。责任仍在人：agent 负责起草，发布经理负责签发——发布沟通上签的是 Priya 的名字，不是模型的。Tom：那我把边界画在另一侧：什么时候不该用 agent？因为演示越顺滑，越容易过度延伸。Wei：Agent 适合机械、多步、边界清晰的任务——抽取、交叉核对、格式化、起草。需要对"人"做判断的事，不该交给 agent：为安抚客户而斟酌延后工单的措辞、决定哪个事故该升级、任何拿别人的声誉做赌注的事。这些场景 AI 至多做草稿，决定权在人。Priya：从我的角度算账很简单：发布说明以前要花我半天翻工单和提交记录——现在二十分钟评审，而且评审本来就是我该做的事。今天我就签 v1.2，并把引用护栏记录在案。Sarah：那就把它制度化：Wei，把模式写成文档——skill 卡、护栏、评审关卡——拿到下个月的实践社区分享。并从回本最快的规则做起：一周内能回本的 skill 优先建设；其余带着评分在 backlog 排队。</p>
+        </div>
+    </section>
+
+    <!-- Key Phrases -->
+    <section class="article-section">
+        <h2>4. Key Phrases 关键句型</h2>
+        <ul class="phrase-list">
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>A skill is packaged instructions plus tools, reusable across sessions.</em></span>
+                <span class="chinese">Skill 是打包好的指令加工具，可以跨会话复用。</span>
+                <span class="note">The definition to memorise. "Packaged" and "reusable across sessions" are the two words that separate a skill from a prompt — say both every time.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>If the task repeats with a stable format, reach for a skill.</em></span>
+                <span class="chinese">如果任务重复且格式稳定，就该用 skill。</span>
+                <span class="note">"Reach for" is the idiomatic verb for choosing a tool. The conditional structure gives a trigger, not a trend — which is how you prevent skill-building mania.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>A prompt is a one-off; a skill is an asset.</em></span>
+                <span class="chinese">提示词是一次性的，skill 是资产。</span>
+                <span class="note">"Asset" is the load-bearing word: assets get owners, versions and reviews. The moment you say "asset", governance follows naturally.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Every bullet must cite a ticket ID that exists in the release scope.</em></span>
+                <span class="chinese">每一条都必须引用发布范围内真实存在的工单号。</span>
+                <span class="note">A guardrail stated as an invariant, not a wish. "Must cite… that exists" is verifiable by machine — the strongest form of AI rule you can write.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>The agent drafts; the release manager signs off.</em></span>
+                <span class="chinese">Agent 负责起草，发布经理负责签发。</span>
+                <span class="note">"Sign off" is the formal term for human approval. The semicolon structure — machine verb, human verb — is the standard accountability sentence in AI governance.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Skills are reviewed like code — pull request, two eyes, then merge.</em></span>
+                <span class="chinese">Skill 像代码一样评审——提 PR、双人复核、再合并。</span>
+                <span class="note">"Two eyes" (四眼原则) is the review discipline Risk expects. Importing the whole PR ritual for skills makes governance familiar instead of novel.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag gold">CASUAL</span> <em>Agents are for mechanical, multi-step, well-specified flows.</em></span>
+                <span class="chinese">Agent 适合机械、多步、边界清晰的任务。</span>
+                <span class="note">Three adjectives that define the safe zone. "Well-specified" is the one people skip — an agent on a vague flow doesn't fail, it improvises.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Anything that needs judgement about people is not an agent job.</em></span>
+                <span class="chinese">需要对"人"做判断的事，不该交给 agent。</span>
+                <span class="note">The boundary sentence. Naming the stakes — reputation, escalation, softening client conversations — makes the line concrete rather than philosophical.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Half a day of manual digging, now twenty minutes of review.</em></span>
+                <span class="chinese">过去半天的翻查，现在二十分钟评审。</span>
+                <span class="note">The before/after value sentence with both numbers. Priya adds the kicker — "the review is the part I should be doing anyway" — which reframes AI as removing the wrong work, not the human.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Start with one skill that pays for itself within a week.</em></span>
+                <span class="chinese">从一个一周内就能回本的 skill 做起。</span>
+                <span class="note">"Pays for itself" is the ROI test in plain words. A one-week payback keeps the build small and makes failure cheap — the pilot logic from Article 3, applied to tooling.</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Vocabulary -->
+    <section class="article-section">
+        <h2>5. Vocabulary 词汇表</h2>
+        <ul class="vocab-list">
+            <li><strong>Skill</strong> n. 技能包 A named, versioned, owned package of instructions and optional tools, reusable across AI sessions. 例句: <em>The release-note skill passed all three tests: recurring, stable format, needs tools.</em></li>
+            <li><strong>Agent</strong> n. 智能体 An AI executor that plans steps and chains skills together to complete multi-step work. 例句: <em>The agent called the extraction skill, then the formatting skill, then stopped.</em></li>
+            <li><strong>Tool use</strong> n. 工具调用 A skill's ability to read systems — repos, ticket queues, calendars — during execution. 例句: <em>Tool use is what a plain prompt can never do on its own.</em></li>
+            <li><strong>Orchestration</strong> n. 编排 The agent's planning of which skills to call, in which order, with which inputs. 例句: <em>Keep orchestration boring — predictable step order beats clever improvisation in a bank.</em></li>
+            <li><strong>Guardrail</strong> n. 防护栏 A built-in rule that filters or flags agent output, e.g. citation requirements. 例句: <em>The citation guardrail dropped the deferred ticket automatically.</em></li>
+            <li><strong>Release note</strong> n. 发布说明 The formal communication of what a release changes — the demo's target artefact. 例句: <em>Release notes reach clients, so their register is regulated by the bank-tone skill.</em></li>
+            <li><strong>Citation / traceability</strong> n. 引用可追溯 Requiring every claim in AI output to point at a verifiable source. 例句: <em>Traceability turned "trust the AI" into "check the ticket ID".</em></li>
+            <li><strong>Sign-off</strong> n. 签发确认 Formal human approval before an artefact goes out. 例句: <em>No release comms leave without the release manager's sign-off.</em></li>
+            <li><strong>Governance</strong> n. 治理 The rules for who approves, where assets live, and who answers for outputs. 例句: <em>Governance questions answered before the demo age better than after.</em></li>
+            <li><strong>Community of practice</strong> n. 实践社区 A cross-team forum where working patterns are shared and standardised. 例句: <em>The skill-card pattern went to the community of practice next month.</em></li>
+            <li><strong>Reusability</strong> n. 可复用性 The property that justifies packaging: the same asset works across sessions, people and teams. 例句: <em>Reusability is the difference between a trick and an asset.</em></li>
+            <li><strong>Review gate</strong> n. 评审关卡 The mandatory human checkpoint between agent output and publication. 例句: <em>The review gate is where Priya's twenty minutes happen.</em></li>
+        </ul>
+    </section>
+
+    <!-- Grammar Notes -->
+    <section class="article-section">
+        <h2>6. Grammar Notes 语法点</h2>
+
+        <h3>① Defining relative clauses for rules 用限定性定语从句写规则</h3>
+        <p>
+            Guardrails read strongest as <strong>must + verb</strong> inside a defining clause:
+            <em>every bullet must cite a ticket ID that exists in the release scope.</em> The relative
+            clause <em>that exists in the release scope</em> does the heavy lifting — it converts "cite a
+            ticket" from an invitation into a checkable condition. Compare the weaker "should cite a
+            relevant ticket": <strong>must</strong> sets obligation, the defining clause sets the test.
+        </p>
+        <p>护栏用"must + 动词"的限定性从句最有力度：<em>every bullet must cite a ticket ID that exists in the release scope.</em>定语从句 <em>that exists in the release scope</em> 承载了真正的约束——它把"引用工单"从邀请变成可机检的条件。对比更弱的"should cite a relevant ticket"：<strong>must</strong> 设定义务，限定性从句设定验收标准。</p>
+
+        <h3>② X is for Y — definitions on the ladder "X 用于 Y" 定义句</h3>
+        <p>
+            Teaching a concept ladder works with parallel definition sentences: <em>a prompt is for
+            exploring; a skill is for repeating; an agent is for executing.</em> Keeping the same frame
+            across three rungs lets the audience hold the whole ladder in one breath. In dialogue, vary
+            the verbs afterwards (drafts / signs off) — but establish the ladder with the parallel frame
+            first.
+        </p>
+        <p>讲概念阶梯要用平行定义句：<em>a prompt is for exploring; a skill is for repeating; an agent is for executing.</em>三级用同一句式，听众一口气就能抱住整架梯子。对话中随后可以变换动词（drafts / signs off），但梯子要先用平行句式立起来。</p>
+
+        <h3>③ "Not an agent job" — negation as boundary "不是 agent 的活" 否定划界</h3>
+        <p>
+            Boundaries are stated with the same energy as capabilities: <em>anything that needs judgement
+            about people is not an agent job.</em> The negative sentence is what risk reviewers remember,
+            because it tells them where the automation stops. State the safe zone and the excluded zone
+            in adjacent sentences — capability, then boundary — and the audience trusts both more.
+        </p>
+        <p>边界句要和能力句同样有力：<em>anything that needs judgement about people is not an agent job.</em>风险评审记住的往往是否定句，因为它告诉他们自动化在哪里停止。把安全区和排除区放在相邻两句里说——先能力，后边界——听众对两者都会更信任。</p>
+    </section>
+
+    <!-- Cultural Tips -->
+    <section class="article-section">
+        <h2>7. Cultural Tips 文化 / 职场 Tips</h2>
+        <div class="tip-box">
+            <div class="tip-title">🚨 Demo the Failure Mode Too 演示也要演示失败模式</div>
+            <p>
+                Wei's demo included a wrong bullet — the deferred ticket — and he let Priya find it before
+                showing the guardrail. Showing only smooth runs teaches admiration; showing the failure
+                mode <em>and its filter</em> teaches trust. In banking culture, the presenter who volunteers
+                the failure case is granted more authority than the one whose demo "never fails" — because
+                everyone in the room knows the second kind is a magic trick, not a system.
+            </p>
+        </div>
+        <div class="warning-box">
+            <div class="title">⚠️ Governance Before Enthusiasm 治理先于热情</div>
+            <ul>
+                <li><strong>Answer Risk's questions before Risk asks them</strong> — who approves, where it lives, who signs. Sarah's move of rehearsing the questions is the cultural template.</li>
+                <li><strong>Every skill has an owner and a version</strong> — ownerless automation is how silent drift happens.</li>
+                <li><strong>Human sign-off never delegates.</strong> The model's name goes on no release communication; Priya's does.</li>
+            </ul>
+        </div>
+        <div class="success-box">
+            <div class="title">✅ Credit the Idea's Author 为点子署名</div>
+            <p>
+                Small cultural beat, big effect: Wei credited Tom's parked idea in the README and in the
+                room. In HSBC team culture, <strong>idea provenance is tracked</strong> — "your parked idea
+                from the brainstorm, credited in the README" costs one sentence and buys lasting
+                willingness to contribute ideas. Teams where parked ideas vanish learn to stop parking
+                them, and the workshop pipeline from Article 3 quietly dies.
+            </p>
+        </div>
+    </section>
+
+    <!-- Practice -->
+    <section class="article-section">
+        <h2>8. Practice 练习题</h2>
+        <div class="practice-block">
+            <div class="practice-title">✍️ Practice Drills</div>
+
+            <div class="practice-item">
+                <div class="question">Q1. Prompt, skill, or agent? Decide for each task</div>
+                <p>判断以下任务该用提示词、Skill 还是 Agent，并说一句理由：</p>
+                <p>A. 每周五从工单系统抽取变更、按固定格式生成发布说明草稿。<br>B. 临时问一次"这段正则为什么匹配失败"。<br>C. 决定哪个客户投诉应该优先升级给管理层。</p>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    <p><strong>A — Skill (agent optional).</strong> Repeats weekly, fixed downstream format, needs tool access to the ticket system — passes the three tests; an agent adds value only if multiple skills must chain.<br>
+                    <strong>B — Plain prompt.</strong> One-off exploratory question; building machinery here is overhead — "a prompt is a one-off; a skill is an asset."<br>
+                    <strong>C — Neither. Not an agent job.</strong> It requires judgement about people and carries escalation consequences; AI may draft supporting information at most, and a human owns the decision.</p>
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q2. Spot the strongest guardrail phrasing</div>
+                <p>发布说明 agent 的护栏，哪个写法最可审计？</p>
+                <ol>
+                    <li>"Please try to be accurate and only mention real tickets."</li>
+                    <li>"Be careful not to include deferred tickets."</li>
+                    <li>"Every bullet must cite a ticket ID that exists in the release scope; anything ungrounded is dropped or flagged."</li>
+                    <li>"The team will review everything anyway, so the agent doesn't need rules."</li>
+                </ol>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    <p>③ is the strongest. It states an <strong>invariant with a built-in test</strong> — "must cite a ticket ID that exists in the release scope" — plus an explicit failure behaviour (dropped or flagged, not silently kept). That's machine-checkable and audit-ready. ① and ② are wishes: "try to" and "be careful" assign effort, not conditions. ④ outsources correctness to the review gate entirely — which wastes the one place automation can check itself for free.</p>
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q3. Your turn — write the skill card</div>
+                <p>为你自己的一个重复任务起草 skill 卡：名称、触发条件、指令要点、工具、护栏、评审关卡，并注明原创者与版本。</p>
+                <button class="answer-toggle">Sample Answer</button>
+                <div class="answer">
+                    <p><strong>Skill card — "Standup Digest"</strong> (v1.0, author: Wei; idea credited to Tom). <strong>Trigger:</strong> every weekday 17:30, when the team channel export lands. <strong>Instructions:</strong> extract blockers, decisions and carries-over from the day's channel export; keep each line to one sentence; do not invent owners; do not merge distinct blockers. <strong>Tools:</strong> channel export reader, ticket system lookup for blocker status. <strong>Guardrail:</strong> every blocker must cite a ticket ID that exists in the current sprint; uncertain items are flagged, not silently kept. <strong>Review gate:</strong> Sarah reads the digest before it posts to the stakeholders' channel — the agent drafts, the delivery manager signs off. <strong>Payback:</strong> ten minutes a day saved across four readers — pays for itself in week one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section class="article-section">
+        <h2>9. The Skill Card Kit Skill 卡搭建包</h2>
+        <p>
+            The artefact Wei promised to the community of practice is a <strong>skill card</strong> — one
+            page, six fields, reviewable like a small PR. Copy the headings; fill your own task.
+        </p>
+        <p>
+            Wei 答应带去实践社区的产出物是一张 <strong>skill 卡</strong>——一页、六个字段、像小型 PR 一样可评审。
+            抄标题，填你自己的任务。
+        </p>
+        <ol>
+            <li>
+                <strong>Name &amp; trigger 名称与触发</strong> — What it's called and when it runs; both
+                should be sayable in one breath. 名称和触发时机，一口气能说完。
+            </li>
+            <li>
+                <strong>Instructions 指令要点</strong> — The role-context-constraints anatomy from Article 4,
+                plus the steps the agent must follow in order. 第 4 篇的解剖结构 + 按序执行的步骤。
+            </li>
+            <li>
+                <strong>Tools 工具</strong> — Each system it may read, with the approval noted next to it.
+                它可以读的每个系统，旁边注明审批记录。
+            </li>
+            <li>
+                <strong>Guardrails 护栏</strong> — Invariants with built-in tests: citations, cross-checks,
+                flag-not-keep behaviour. 带内置测试的不变式：引用、交叉核对、标记而非静默保留。
+            </li>
+            <li>
+                <strong>Review gate 评审关卡</strong> — The named human who signs the output, every time.
+                每次签发的具名负责人。
+            </li>
+            <li>
+                <strong>Provenance 出处</strong> — Author, idea credit, version, changelog. Ideas have
+                authors; so do skills. 作者、点子署名、版本、变更说明——点子和 skill 一样有作者。
+            </li>
+        </ol>
+        <div class="tip-box">
+            <div class="tip-title">📌 Climb Only as Far as Justified 只爬到配得上的那层</div>
+            <p>
+                Prompt → skill → agent is a cost ladder, not a status ladder. Each rung buys reuse and
+                pays governance. The mature move is staying on the lowest rung that works — which is why
+                Sarah's tiebreaker is <em>one skill that pays for itself within a week</em>.
+            </p>
+            <p>
+                提示词→Skill→Agent 是成本阶梯，不是地位阶梯。每爬一层买到复用、付出治理。
+                成熟的做法是停留在够用的最低一层——所以 Sarah 的决胜规则是<em>一周内回本的 skill 优先</em>。
+            </p>
+        </div>
+    </section>
+
+    <!-- Article Navigation -->
+    <section class="article-nav">
+        <a href="04-prompt-engineering-sharing.html">
+            <span class="label">← Previous</span>
+            <span class="title">4 · Prompt Engineering Sharing Session</span>
+        </a>
+        <a class="next" href="06-ai-usage-review-meeting.html">
+            <span class="label">Next Article →</span>
+            <span class="title">6 · The Monthly AI Usage Review</span>
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 IT English Learning System · Built for HSBC IT Professionals</p>
+    </div>
+</footer>
+<script src="../../assets/js/common.js" defer></script>
+<script src="../../assets/js/ai-config.js" defer></script>
+<script src="../../assets/js/ai-reader.js" defer></script>
+</body>
+</html>

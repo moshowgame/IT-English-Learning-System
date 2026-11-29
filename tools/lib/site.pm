@@ -16,6 +16,7 @@ my @NAV = (
     ['developer',      'Developer',     'developer/index.html'],
     ['tech-lead',      'Tech Lead',     'tech-lead/index.html'],
     ['architect',      'Architect',     'architect/index.html'],
+    ['fde',            'FDE',           'fde/index.html'],
     ['pm',             'PM',            'pm/index.html'],
     ['itso',           'CyberSecurity', 'itso/index.html'],
     ['senior-manager', 'Senior Manager','senior-manager/index.html'],

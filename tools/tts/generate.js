@@ -22,7 +22,7 @@ const FORMAT = OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3;
 const WORKERS = 4;
 const RETRIES = 2;
 
-const DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'pm', 'itso',
+const DIRS = ['ba', 'developer', 'tech-lead', 'architect', 'fde', 'pm', 'itso',
               'senior-manager', 'business',
               'scenarios/job-interview', 'scenarios/first-30-days', 'scenarios/small-talk'];
 

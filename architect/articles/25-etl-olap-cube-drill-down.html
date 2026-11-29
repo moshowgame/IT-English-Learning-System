@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 25: OLAP, MOLAP & the Cube behind Our Dashboards ETL 报表的 OLAP、MOLAP 与数据立方体 | Architect English</title>
+    <meta name="description" content="OLAP, MOLAP & the Cube — 🎯 Why the Trade Volume dashboard answers in two seconds while your SQL takes four minutes: dimensions × measures, drill-down / roll-up / slice / dice, pre-aggregation computed at load time instead of click time, and the rule that dashboards live on the cube while discovery lives on the warehouse. Bilingual dialogue, key phrases, vocabulary and practice for HSBC Architect English.">
+    <link rel="canonical" href="https://moshowgame.github.io/IT-English-Learning-System/architect/articles/25-etl-olap-cube-drill-down.html">
+    <meta name="theme-color" content="#002855">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Article 25: OLAP, MOLAP & the Cube behind Our Dashboards ETL 报表的 OLAP、MOLAP 与数据立方体 | Architect English">
+    <meta property="og:description" content="OLAP, MOLAP & the Cube — 🎯 Why the Trade Volume dashboard answers in two seconds while your SQL takes four minutes: dimensions × measures, drill-down / roll-up / slice / dice, pre-aggregation computed at load time instead of click time, and the rule that dashboards live on the cube while discovery lives on the warehouse. Bilingual dialogue, key phrases, vocabulary and practice for HSBC Architect English.">
+    <meta property="og:url" content="https://moshowgame.github.io/IT-English-Learning-System/architect/articles/25-etl-olap-cube-drill-down.html">
+    <meta property="og:site_name" content="IT English Learning System">
+    <meta property="og:locale" content="en_US">
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/common.css"></head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="brand-mark">IT</span>
+                <span>English Learning System</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../ba/index.html">BA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../developer/index.html">Developer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../tech-lead/index.html">Tech Lead</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../../architect/index.html">Architect</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../fde/index.html">FDE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../pm/index.html">PM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../itso/index.html">CyberSecurity</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../senior-manager/index.html">Senior Manager</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../business/index.html">Business</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../scenarios/index.html">Scenarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<div class="breadcrumb-bar">
+    <div class="container">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.html">Architect</a></li>
+                <li class="breadcrumb-item active">25 · OLAP, MOLAP & the Cube</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <h1>OLAP, MOLAP & the Cube behind Our Dashboards</h1>
+        <p class="subtitle">Article 25 · Module 6: Advanced Scenarios · Architect English</p>
+        <div class="meta">
+            <span>⏱ 12 min read</span>
+            <span>🔴 Advanced</span>
+            <span>🎯 Explaining dimensions × measures, drill-down / roll-up / slice / dice, and why cube pre-aggregation makes dashboards fast — while querying the warehouse directly stays for discovery</span>
+        </div>
+    </section>
+
+    <!-- Scenario -->
+    <section class="article-section">
+        <h2>1. Scenario 场景背景</h2>
+        <p>
+            It is <strong>Wednesday, 2:00 PM</strong>, a quiet afternoon in the
+            <em>CIB ETL-dashboard team</em>. <strong>Wei</strong>, a junior data engineer who joined
+            three months ago, has been staring at two tabs on his screen: the
+            <strong>Trade Volume dashboard</strong>, which answers in two seconds, and his own
+            ad-hoc SQL against the warehouse, which returns the same numbers in four minutes.
+            He walks over to your desk with the question every architect should enjoy:
+            <em>"Same data, same bank — why is one fast and one slow?"</em>
+        </p>
+        <p>
+            周三下午两点，<em>CIB ETL 报表团队</em>一个安静的下午。三个月前入职的初级数据工程师
+            <strong>Wei</strong> 正盯着屏幕上的两个标签页：<strong>交易量报表</strong>两秒出数，
+            他自己针对数仓写的临时 SQL 却要四分钟才返回同样的数字。他走到你桌前，问了一个
+            每个架构师都应该喜欢的问题：<em>"同样的数据、同一家银行——为什么一个快、一个慢？"</em>
+        </p>
+        <p>
+            This is a mentoring conversation, not a design review. The concepts on the table —
+            <strong>OLAP vs MOLAP, the cube, dimensions and measures, drill-down, roll-up,
+            slice, dice</strong> — are the vocabulary Wei will need in every review with the MD,
+            who loves saying "can you drill down on that?". Your job is to make the cube feel
+            obvious, not academic: <strong>the warehouse is the kitchen; the cube is the prep
+            counter</strong>.
+        </p>
+        <p>
+            这是一次辅导对话，不是设计评审。桌上的概念——<strong>OLAP 与 MOLAP、数据立方体
+            （cube）、维度与度量、下钻、上卷、切片、切块</strong>——是 Wei 在每一场与 MD 的评审里
+            都会用到的词汇，因为 MD 最爱说"能不能下钻看看？"。你的任务是让立方体显得理所当然、
+            而不是学术名词：<strong>数仓是厨房，立方体是备菜台</strong>。
+        </p>
+        <p>
+            The banking anchor throughout: <strong>trade volume by desk by region by day</strong> —
+            one measure, three dimensions, and every combination a trader, a desk head, or a
+            regulator might click.
+        </p>
+        <p>
+            全篇的银行业锚点：<strong>按交易台 × 地区 × 日期的成交量</strong>——一个度量、三个维度，
+            以及交易员、台主管、监管机构可能点到的每一种组合。
+        </p>
+    </section>
+
+    <!-- OLAP Cheat Sheet -->
+    <section class="article-section">
+        <h2>2. The OLAP Cheat Sheet OLAP 速查表</h2>
+        <p>
+            The five operations Wei must be able to run — and the dashboard sentence for each.
+        </p>
+        <p>
+            Wei 必须掌握的五个操作——以及每个操作对应的报表语言。
+        </p>
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Operation 操作</th>
+                    <th>What it does 做什么</th>
+                    <th>Dashboard sentence 报表里的话</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Drill-down 下钻</strong></td>
+                    <td>Descend a hierarchy: region → desk → trader</td>
+                    <td>"Asia total looks fine — show me Hong Kong, then the Rates desk"</td>
+                </tr>
+                <tr>
+                    <td><strong>Drill-up / Roll-up 上卷</strong></td>
+                    <td>Ascend to aggregate: day → month, trader → desk</td>
+                    <td>"Roll the daily volume up to month-end for the close pack"</td>
+                </tr>
+                <tr>
+                    <td><strong>Slice 切片</strong></td>
+                    <td>Fix one dimension: only Asia, all else</td>
+                    <td>"Show the whole cube but only the Asia slice"</td>
+                </tr>
+                <tr>
+                    <td><strong>Dice 切块</strong></td>
+                    <td>Cut a sub-cube: two desks, one region, last month</td>
+                    <td>"Give me the FX desks × Asia × last-month block"</td>
+                </tr>
+                <tr>
+                    <td><strong>Drill-through 穿透</strong></td>
+                    <td>Escape to the fact rows behind a cell</td>
+                    <td>"Which trades make up this cell? Export them"</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Dialogue -->
+    <section class="article-section">
+        <h2>3. Dialogue 英文对话</h2>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">Quick one while you're free. The Trade Volume dashboard answers in two seconds. The same numbers in my SQL against the warehouse take four minutes. <em>Same data, same bank — why is one fast and one slow?</em></span>
+                    <span class="cn">趁你有空问个快的。交易量报表两秒出数。我针对数仓写的 SQL，同样的数字要四分钟。<em>同样的数据、同一家银行——为什么一个快、一个慢？</em></span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en">Because the dashboard never touches the warehouse at click time — it reads the cube. <strong>The warehouse is the kitchen; the cube is the prep counter.</strong> Every combination anyone clicks was cooked at six in the morning, with the load. Your SQL cooks the meal after the customer has already sat down.</span>
+                    <span class="cn">因为报表在点击时根本不碰数仓——它读的是立方体。<strong>数仓是厨房，立方体是备菜台。</strong>用户点到的每一种组合，都是早上六点随加载一起做好的。你的 SQL 是等客人坐下才开始做菜。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">So what is a cube, physically? It sounds like something from a maths degree.</span>
+                    <span class="cn">那立方体到底是什么？听起来像数学系的东西。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en"><strong>Dimensions crossed with measures — nothing more mysterious than that.</strong> Our measure is trade volume. Our dimensions are desk, region and day. <em>Trade volume by desk by region by day</em> — every cell of that grid, precomputed. That grid is the cube. A trader asks "FX desk, Asia, yesterday"; the answer was already sitting in the cell.</span>
+                    <span class="cn"><strong>维度交叉度量——就这么简单，没有更玄的东西。</strong>我们的度量是成交量，维度是交易台、地区、日期。<em>按交易台 × 地区 × 日期的成交量</em>——网格里的每个格子都预先算好。这个网格就是立方体。交易员问"FX 台、亚洲、昨天"，答案早就躺在格子里。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">And OLAP versus MOLAP — are those two products we should have bought?</span>
+                    <span class="cn">那 OLAP 和 MOLAP——是我们本该买的两个产品吗？</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en"><em>OLAP is the discipline</em>: answering analytical questions along dimensions. <strong>MOLAP is one way of storing it</strong> — a multidimensional cube built and pre-aggregated, which is what our dashboard reads. <strong>ROLAP is the other way</strong> — SQL straight against the warehouse, relational all the way down. Your four-minute query was ROLAP with no prep counter.</span>
+                    <span class="cn"><em>OLAP 是方法论</em>：沿维度回答分析问题。<strong>MOLAP 是它的一种存储方式</strong>——构建并预聚合好多维立方体，我们的报表读的就是它。<strong>ROLAP 是另一种</strong>——SQL 直接打数仓，全程关系型。你那条四分钟的查询，就是没有备菜台的 ROLAP。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">Then what do people mean by drill-down? The MD keeps saying it in every review — <em>"can you drill down on that?"</em></span>
+                    <span class="cn">那大家说的下钻是什么？MD 每次评审都爱说——<em>"能不能下钻看看？"</em></span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en"><strong>Drill-down is descending a hierarchy</strong>: Asia → Hong Kong → Rates desk → the trader. <strong>Drill-up — the same walk in reverse — is roll-up</strong>: from day to month, from trader to desk. Down for detail when something looks wrong; up for the summary when the close pack is due.</span>
+                    <span class="cn"><strong>下钻就是沿层级往下走</strong>：亚洲 → 香港 → 利率台 → 交易员。<strong>上钻——同一条路反着走——就是上卷</strong>：从日到月、从交易员到台。数字不对劲时往下走看明细；出关账材料时往上走看汇总。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">And slice and dice? Those always sounded like salad instructions.</span>
+                    <span class="cn">还有切片和切块？这两个听起来一直像沙拉制作说明。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en"><strong>Slice fixes one dimension</strong> — "show me only Asia, everything else as is." <strong>Dice cuts a sub-cube</strong> — "Asia, the two FX desks, last month." Both are just WHERE clauses the cube has already computed. The MD's "drill down" plus a slice is how every regional review starts.</span>
+                    <span class="cn"><strong>切片是固定一个维度</strong>——"只看亚洲，其余不动"。<strong>切块是切出一个子立方体</strong>——"亚洲、两个 FX 台、上个月"。两者本质上都是立方体已经算好的 WHERE 条件。MD 的"下钻一下"加一个切片，就是每场地区评审的开场。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en">So yes — the two-second secret is pre-aggregation, and that's the whole trick: <strong>the sum by desk-by-day was computed at load time, not at click time.</strong> We traded storage and load window for click speed. The cube answers the questions we predicted; the warehouse answers the ones we didn't. That's the whole trade-off, and it's why the cube build takes forty minutes every night.</span>
+                    <span class="cn">所以是的——两秒出数的秘密就是预聚合，全部诀窍就这个：<strong>按台按日的汇总在加载时算好，不是点击时算的。</strong>我们用存储和加载窗口换点击速度。立方体回答我们预测到的问题，数仓回答我们没预测到的。这就是全部取舍——也是立方体每晚要构建四十分钟的原因。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Lead):</span>
+                <span class="text">
+                    <span class="en">I'm writing the platform paper this week. <em>So where should each kind of question live?</em></span>
+                    <span class="cn">我这周在写平台材料。<em>那两类问题各应该放在哪？</em></span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en">One sentence for the paper: <strong>dashboards live on the cube; discovery lives on the warehouse.</strong> Fixed questions, two-second SLA — cube. Changing questions, minutes, exploratory — warehouse, and that's fine at four minutes. And when someone must see the individual trades behind a cell, that's <strong>drill-through</strong> back to the fact table — the escape hatch.</span>
+                    <span class="cn">给材料的一句话：<strong>报表住在立方体上；探索住在数仓里。</strong>固定问题、两秒 SLA——用立方体。变化的问题、几分钟、探索式——用数仓，四分钟也可以。当有人必须看某个格子背后的逐笔交易时，那就是<strong>穿透（drill-through）</strong>回到事实表——逃生通道。</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (Junior Data Engineer):</span>
+                <span class="text">
+                    <span class="en">Last question — when would you <em>not</em> build a cube?</span>
+                    <span class="cn">最后一个问题——什么时候你<em>不会</em>建立方体？</span>
+                </span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">You (Architect):</span>
+                <span class="text">
+                    <span class="en">When the question changes every time it's asked. <strong>If the question changes every time, it isn't a cube question yet</strong> — pre-aggregating an unpredictable question just buys an expensive rebuild every week. Get the question stable first, then give it a cube. Write that one down — it's the sentence that stops teams pre-aggregating everything and shipping forty-minute builds nobody asked for.</span>
+                    <span class="cn">当问题每次问的都不一样时。<strong>如果问题每次都在变，它还不是立方体问题</strong>——给不可预测的问题做预聚合，只会买到每周一次昂贵的重建。先把问题稳定下来，再给它配立方体。把这句记下来——这句话能阻止团队什么都预聚合、最后交付四十分钟的构建却没人要。</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Phrases -->
+    <section class="article-section">
+        <h2>4. Key Phrases 关键句型</h2>
+        <ul class="phrase-list">
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>The warehouse is the kitchen; the cube is the prep counter.</em></span>
+                <span class="chinese">数仓是厨房，立方体是备菜台</span>
+                <span class="note">The one-image explanation of pre-aggregation. Anyone who has cooked understands why prep makes service fast — and why the prep happens before service, not after. 用一个画面讲清预聚合。做过饭的人都懂为什么备菜让上菜快——以及为什么备菜在开餐前、而不是开餐后。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>A cube is dimensions crossed with measures — nothing more mysterious than that.</em></span>
+                <span class="chinese">立方体就是维度交叉度量——没有更玄的东西</span>
+                <span class="note">"Nothing more mysterious than that" deflates the jargon in one stroke. Always follow it with the concrete instance: trade volume by desk by region by day. 一句话就把术语的吓人之处卸掉。说完必须立刻给出具体实例：按台 × 地区 × 日期的成交量。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Drill down from region to desk to trader; roll up from day to month.</em></span>
+                <span class="chinese">从地区下钻到台再到交易员；从日上卷到月</span>
+                <span class="note">The paired directions in one breath. Add the purpose clause and it becomes a review answer: down for detail, up for the summary. 一口气说完两个方向。补上目的从句就是评审的标准答案：向下看明细，向上看汇总。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Slice fixes one dimension; dice cuts a sub-cube.</em></span>
+                <span class="chinese">切片固定一个维度；切块切出子立方体</span>
+                <span class="note">"Fixes" vs "cuts" carries the whole distinction. Close with the demystifier: both are just WHERE clauses, precomputed. "固定"和"切出"承载了全部区别。收尾用去魅句：两者都只是提前算好的 WHERE 条件。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>The sum was computed at load time, not at click time.</em></span>
+                <span class="chinese">汇总在加载时算好，不是点击时算的</span>
+                <span class="note">The speed explanation in one clause pair. "Load time / click time" is the frame juniors repeat back to you for months. 一个对比从句讲完速度原理。"加载时 / 点击时"这组框架，初级同事会复述用好几个月。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">FORMAL</span> <em>OLAP is the discipline; MOLAP is one way of storing it.</em></span>
+                <span class="chinese">OLAP 是方法论；MOLAP 是它的存储方式之一</span>
+                <span class="note">Separates the category from the implementation — the architect's reflex. MOLAP stores the cube; ROLAP queries relations; the discipline is the same. 把类别和实现分开——架构师的本能。MOLAP 存立方体，ROLAP 查关系表，方法论是同一个。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Dashboards live on the cube; discovery lives on the warehouse.</em></span>
+                <span class="chinese">报表住在立方体上；探索住在数仓里</span>
+                <span class="note">The platform rule as a parallel sentence — easy to repeat in papers and reviews. "Lives on / lives in" assigns each question type a home. 平台规则写成对仗句——在材料和评审里都好复述。"住在哪"给每类问题分了家。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">FORMAL</span> <em>Pre-aggregation trades storage and load window for click speed.</em></span>
+                <span class="chinese">预聚合用存储和加载窗口换点击速度</span>
+                <span class="note">"Trades X for Y" prices the decision instead of praising it. Follow with the nightly cost — the forty-minute build — so the trade sounds measured. "用 X 换 Y"给决策标价而不是赞美它。接着报出每晚成本——四十分钟的构建——让取舍显得有度量。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CASUAL</span> <em>Drill-through is the escape hatch back to the facts.</em></span>
+                <span class="chinese">穿透是回到事实数据的逃生通道</span>
+                <span class="note">"Escape hatch" admits the cube's limit while showing the way out — the honest sentence auditors and desk heads both like. "逃生通道"承认了立方体的局限、同时指了出路——审计和台主管都爱听的诚实句子。</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">FORMAL</span> <em>If the question changes every time, it isn't a cube question yet.</em></span>
+                <span class="chinese">如果问题每次都在变，它还不是立方体问题</span>
+                <span class="note">"Yet" is the load-bearing word — the question may become one, after it stabilises. The sentence prevents speculative cube-building without saying "no". "还"是承重词——问题稳定后仍可能变成立方体问题。这句话不用说出"不"，就能阻止投机式的建立方体。</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Vocabulary -->
+    <section class="article-section">
+        <h2>5. Vocabulary 词汇表</h2>
+        <ul class="vocab-list">
+            <li><strong>OLAP</strong> n. 联机分析处理 Online analytical processing — answering analytical questions along dimensions (by desk, by region, by day). The discipline, independent of how the data is stored.</li>
+            <li><strong>MOLAP</strong> n. 多维 OLAP Multidimensional OLAP — the answers stored in a pre-built, pre-aggregated cube. Fastest to click, slowest to change; what our dashboards read.</li>
+            <li><strong>ROLAP</strong> n. 关系型 OLAP Relational OLAP — SQL straight against the warehouse, aggregating at query time. Flexible for exploration; your four minutes.</li>
+            <li><strong>cube</strong> n. 数据立方体 The grid of a measure precomputed across dimension combinations. Trade volume by desk by region by day — every cell already calculated.</li>
+            <li><strong>dimension</strong> n. 维度 The "by" axis of analysis: desk, region, day, product. Dimensions have hierarchies (region → country → desk) that drill-down walks.</li>
+            <li><strong>measure</strong> n. 度量 The numeric fact being aggregated: trade volume, notional, P&L. Sits inside the cells; dimensions label the cells.</li>
+            <li><strong>hierarchy</strong> n. 层级 The ordered levels within a dimension (region → country → desk → trader). Drill-down descends it; roll-up ascends it.</li>
+            <li><strong>drill-down</strong> n. 下钻 Descending a hierarchy for more detail — from the Asia total to the Hong Kong Rates desk to the individual trader.</li>
+            <li><strong>roll-up / drill-up</strong> n. 上卷 Ascending the hierarchy to aggregate — from daily volume to month-end totals for the close pack. Same path, opposite direction.</li>
+            <li><strong>slice / dice</strong> n. 切片 / 切块 Slice fixes one dimension ("Asia only"); dice selects a sub-cube ("two FX desks × Asia × last month"). Both are precomputed WHERE clauses.</li>
+            <li><strong>drill-through</strong> n. 穿透查询 Jumping from an aggregated cell to the underlying fact rows — the escape hatch when someone asks "which trades make up this number?"</li>
+            <li><strong>pre-aggregation</strong> n. 预聚合 Computing sums in advance, at load time, so clicks are lookups. Trades storage and load window for click speed — the reason dashboards answer in two seconds.</li>
+        </ul>
+    </section>
+
+    <!-- Grammar Notes -->
+    <section class="article-section">
+        <h2>6. Grammar Notes 语法点</h2>
+
+        <h3>① "Trade volume by desk by region by day" — the dimension lattice</h3>
+        <p>
+            <em>trade volume <strong>by</strong> desk <strong>by</strong> region <strong>by</strong>
+            day</em> — chaining "by + noun" without conjunctions is how analysts state a cube's
+            shape in one breath. The first "by" attaches the measure to its first dimension; each
+            further "by" adds another axis. It beats "by desk and by region and by day", and it
+            is the phrase MDs quote back from your slides.
+        </p>
+        <p>"按台 × 按地区 × 按日期的成交量"——不用连词、连续"by + 名词"串起来，是分析师一口气说清立方体形状的方式。第一个"by"把度量挂上第一个维度，后面每个"by"再加一根轴。它比"by desk and by region and by day"利落，也是 MD 会从你的幻灯片里原样引用的短语。</p>
+
+        <h3>② "Computed at load time, not at click time" — the when-frame</h3>
+        <p>
+            <em>at <strong>load time</strong>, not at <strong>click time</strong></em> — the
+            "at X time, not at Y time" frame assigns the work to the right moment in the
+            pipeline. The same frame generalises: <em>at build time, not at request time</em>;
+            <em>at ingestion, not at reporting</em>. Use it whenever performance confusion comes
+            from people assuming the work happens later than it does.
+        </p>
+        <p>"at load time, not at click time"——"at X time, not at Y time"句式把工作指派到管道中正确的时刻。同一句式可以推广：构建时而非请求时、摄取时而非出报时。每当性能困惑来自"人们以为工作发生在更晚的时刻"，就用它。</p>
+
+        <h3>③ "Dashboards live on the cube; discovery lives on the warehouse" — the parallel rule</h3>
+        <p>
+            <em>X <strong>lives on</strong> A; Y <strong>lives on</strong> B</em> — two clauses,
+            identical grammar, different homes. The parallelism makes the rule memorable and
+            quotable, and semicolons signal "this is a policy, not a preference". Keep parallel
+            structure when you state platform rules: the symmetry is what gets repeated in
+            someone else's meeting.
+        </p>
+        <p>"X 住在 A 上；Y 住在 B 上"——两个分句、相同语法、不同的家。对仗让规则好记、可引用，分号则表示"这是政策、不是偏好"。陈述平台规则时保持平行结构：对称性才是让它在别人的会上被复述的原因。</p>
+    </section>
+
+    <!-- Cultural Tips -->
+    <section class="article-section">
+        <h2>7. Cultural Tips 文化 / 职场 Tips</h2>
+        <div class="tip-box">
+            <div class="tip-title">🤝 Mentoring Juniors at HSBC</div>
+            <ul>
+                <li><strong>Let them run the slow query first.</strong> Wei's four minutes earned him the lesson better than any slide. A junior who has felt the pain asks sharper follow-ups — and remembers the cube forever.</li>
+                <li><strong>One image per concept, then the real word.</strong> "Kitchen / prep counter" lands the idea; "cube, dimensions, measures" arms the vocabulary. Jargon without the image is trivia; image without the jargon is useless in reviews.</li>
+                <li><strong>Teach the MD's vocabulary deliberately.</strong> "Can you drill down on that?" is the sentence juniors fear. Rehearse drill-down / roll-up answers until they are reflexes — the MD's question is a gift, not a trap.</li>
+                <li><strong>End mentoring with one sentence to keep.</strong> "If the question changes every time, it isn't a cube question yet" — one portable sentence per session survives; whole architectures don't.</li>
+            </ul>
+        </div>
+        <div class="warning-box">
+            <div class="title">⚠️ Explaining the Cube — Common Traps</div>
+            <ul>
+                <li><strong>Don't say "it's magic, it's just fast."</strong> Speed unexplained gets re-litigated every review. "Computed at load time, not click time" closes the question permanently.</li>
+                <li><strong>Don't dump all the acronyms at once.</strong> OLAP, MOLAP, ROLAP, HOLAP in one breath is noise. Lead with the cube; introduce the storage variants only when someone asks how it's stored.</li>
+                <li><strong>Don't oversell the cube.</strong> It answers predicted questions fast — and rebuilds expensively when dimensions change. State the trade ("storage and load window for click speed") before someone else discovers it.</li>
+                <li><strong>Don't let "why not cube everything?" go unanswered.</strong> The answer is the "not a cube question yet" rule — questions must stabilise before they deserve pre-aggregation.</li>
+            </ul>
+        </div>
+        <div class="success-box">
+            <div class="title">✅ The Mentoring Outcome — Wei Can Answer the MD Now</div>
+            <ul>
+                <li><strong>He can define the cube in one sentence.</strong> "Dimensions crossed with measures — trade volume by desk by region by day." If a junior can't say it in one sentence, the mentoring isn't done.</li>
+                <li><strong>He can map every MD question to an operation.</strong> "Drill down" = descend hierarchy; "roll up to month-end" = ascend; "Asia only" = slice. Vocabulary becomes reflex within a week of use.</li>
+                <li><strong>He knows where each question lives.</strong> Dashboards on the cube, discovery on the warehouse, drill-through for the trades behind a cell — the routing rule prevents both slow dashboards and pointless cube rebuilds.</li>
+                <li><strong>He can state the trade-off without prompting.</strong> "Storage and load window for click speed" said unprompted is the sign the mentoring worked — trade-offs stated voluntarily are the architect habit you're building.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Full Translation -->
+    <section class="article-section">
+        <h2>8. Dialogue Translation 对话全文翻译</h2>
+        <div class="translation-block">
+            <div class="label">💬 Full Dialogue Translation 完整对话中文翻译</div>
+            <p><strong>Wei（初级数据工程师）：</strong>趁你有空问个快的。交易量报表两秒出数。我针对数仓写的 SQL，同样的数字要四分钟。同样的数据、同一家银行——为什么一个快、一个慢？</p>
+            <p><strong>你（架构师）：</strong>因为报表在点击时根本不碰数仓——它读的是立方体。数仓是厨房，立方体是备菜台。用户点到的每一种组合，都是早上六点随加载一起做好的。你的 SQL 是等客人坐下才开始做菜。</p>
+            <p><strong>Wei（初级数据工程师）：</strong>那立方体到底是什么？听起来像数学系的东西。</p>
+            <p><strong>你（架构师）：</strong>维度交叉度量——就这么简单，没有更玄的东西。我们的度量是成交量，维度是交易台、地区、日期。按交易台 × 地区 × 日期的成交量——网格里的每个格子都预先算好。这个网格就是立方体。交易员问"FX 台、亚洲、昨天"，答案早就躺在格子里。</p>
+            <p><strong>Wei（初级数据工程师）：</strong>那 OLAP 和 MOLAP——是我们本该买的两个产品吗？</p>
+            <p><strong>你（架构师）：</strong>OLAP 是方法论：沿维度回答分析问题。MOLAP 是它的一种存储方式——构建并预聚合好多维立方体，我们的报表读的就是它。ROLAP 是另一种——SQL 直接打数仓，全程关系型。你那条四分钟的查询，就是没有备菜台的 ROLAP。</p>
+            <p><strong>Wei（初级数据工程师）：</strong>那大家说的下钻是什么？MD 每次评审都爱说——"能不能下钻看看？"</p>
+            <p><strong>你（架构师）：</strong>下钻就是沿层级往下走：亚洲 → 香港 → 利率台 → 交易员。上钻——同一条路反着走——就是上卷：从日到月、从交易员到台。数字不对劲时往下走看明细；出关账材料时往上走看汇总。</p>
+            <p><strong>Wei（初级数据工程师）：</strong>还有切片和切块？这两个听起来一直像沙拉制作说明。</p>
+            <p><strong>你（架构师）：</strong>切片是固定一个维度——"只看亚洲，其余不动"。切块是切出一个子立方体——"亚洲、两个 FX 台、上个月"。两者本质上都是立方体已经算好的 WHERE 条件。MD 的"下钻一下"加一个切片，就是每场地区评审的开场。</p>
+            <p><strong>你（架构师）：</strong>所以是的——两秒出数的秘密就是预聚合，全部诀窍就这个：按台按日的汇总在加载时算好，不是点击时算的。我们用存储和加载窗口换点击速度。立方体回答我们预测到的问题，数仓回答我们没预测到的。这就是全部取舍——也是立方体每晚要构建四十分钟的原因。</p>
+            <p><strong>Sarah（交付负责人）：</strong>我这周在写平台材料。那两类问题各应该放在哪？</p>
+            <p><strong>你（架构师）：</strong>给材料的一句话：报表住在立方体上；探索住在数仓里。固定问题、两秒 SLA——用立方体。变化的问题、几分钟、探索式——用数仓，四分钟也可以。当有人必须看某个格子背后的逐笔交易时，那就是穿透（drill-through）回到事实表——逃生通道。</p>
+            <p><strong>Wei（初级数据工程师）：</strong>最后一个问题——什么时候你不会建立方体？</p>
+            <p><strong>你（架构师）：</strong>当问题每次问的都不一样时。如果问题每次都在变，它还不是立方体问题——给不可预测的问题做预聚合，只会买到每周一次昂贵的重建。先把问题稳定下来，再给它配立方体。把这句记下来——这句话能阻止团队什么都预聚合、最后交付四十分钟的构建却没人要。</p>
+        </div>
+    </section>
+
+    <!-- Practice -->
+    <section class="article-section">
+        <h2>9. Practice 练习题</h2>
+        <div class="practice-block">
+            <div class="practice-title">✍️ Practice Drills</div>
+
+            <div class="practice-item">
+                <div class="question">Q1. Translate the explanation into natural Chinese:</div>
+                <p>"The dashboard never touches the warehouse at click time — it reads the cube.
+                The warehouse is the kitchen; the cube is the prep counter. A cube is dimensions
+                crossed with measures: trade volume by desk by region by day, every cell
+                precomputed. Drill-down descends the hierarchy from region to desk to trader;
+                roll-up goes the other way, from day to month. Slice fixes one dimension; dice
+                cuts a sub-cube. The two-second answer is fast because the sum was computed at
+                load time, not at click time. Dashboards live on the cube; discovery lives on
+                the warehouse — and drill-through is the escape hatch back to the facts."</p>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    "报表在点击时根本不碰数仓——它读的是立方体。数仓是厨房，立方体是备菜台。
+                    立方体就是维度交叉度量：按台 × 地区 × 日期的成交量，每个格子都预先算好。
+                    下钻沿层级往下走——地区到台到交易员；上卷反着走——从日到月。
+                    切片固定一个维度；切块切出子立方体。两秒出数快，是因为汇总在加载时算好、
+                    不是点击时算的。报表住在立方体上，探索住在数仓里——
+                    而穿透是回到事实数据的逃生通道。"
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q2. Spot the mentoring mistake — which response is wrong?</div>
+                <ol>
+                    <li>"A cube is dimensions crossed with measures — trade volume by desk by region by day, every cell precomputed."</li>
+                    <li>"It's OLAP technology — very fast, very expensive, don't worry about how it works, just trust the platform."</li>
+                    <li>"The two-second answer is fast because the sum was computed at load time, not at click time."</li>
+                    <li>"Dashboards live on the cube; discovery lives on the warehouse — drill-through gets you back to the individual trades."</li>
+                </ol>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    ② is the mistake — "don't worry, trust the platform" hides the mechanism, and unexplained
+                    speed gets re-litigated in every review. It also teaches nothing transferable. ① defines the
+                    cube concretely. ③ gives the load-time/click-time frame. ④ gives the routing rule plus the
+                    escape hatch — honest about what the cube does not do.
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q3. Your turn — answer the MD yourself:</div>
+                <p>In a regional review, the MD asks: "Asia volumes look flat this quarter —
+                drill down for me. And can I see just the two FX desks in Hong Kong for
+                September?" Write your 60-second answer in English: name the operations you are
+                performing (drill-down, slice or dice), give the trade-volume-by-desk-by-region-
+                by-day framing, and close with one rule about where each kind of question lives.
+                Use at least 4 patterns from the Key Phrases section.</p>
+                <button class="answer-toggle">Sample Answer</button>
+                <div class="answer">
+                    "Happy to drill down. Our measure is trade volume; the dimensions are desk,
+                    region and day — trade volume by desk by region by day, every cell precomputed
+                    in the cube. 'Asia flat' — I'll drill down from region to country to desk to
+                    trader, so you see exactly where the flatness sits. Your second question — the
+                    two FX desks in Hong Kong for September — is a dice: a sub-cube of two desks,
+                    one region, one month; I'll have it on screen before you finish your coffee.
+                    And if you want the individual trades behind any cell, drill-through takes us
+                    back to the facts. The rule we run on: dashboards live on the cube — fixed
+                    questions, two-second answers; discovery lives on the warehouse — new questions,
+                    a few minutes, and that's the right price for exploration."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Takeaways -->
+    <section class="article-section">
+        <h2>10. Key Takeaways 本篇要点</h2>
+        <p>
+            One conversation, one image, five operations. Wei now owns the vocabulary the MD
+            will demand of him — and you practised explaining architecture without slides,
+            which is the harder skill.
+        </p>
+        <ul>
+            <li><strong>The cube demystified:</strong> dimensions crossed with measures — trade volume by desk by region by day, every cell precomputed. The warehouse is the kitchen; the cube is the prep counter.</li>
+            <li><strong>OLAP is the discipline; MOLAP and ROLAP are storages.</strong> MOLAP pre-builds the cube (our dashboards); ROLAP queries the warehouse (Wei's four minutes). Same discipline, different click economics.</li>
+            <li><strong>Five operations, one banking example:</strong> drill-down (region → desk → trader), roll-up (day → month), slice (Asia only), dice (two FX desks × Asia × September), drill-through (back to the facts).</li>
+            <li><strong>The trade-off, stated:</strong> pre-aggregation trades storage and load window for click speed — the forty-minute nightly build is the price of the two-second answer.</li>
+            <li><strong>The routing rule:</strong> dashboards live on the cube; discovery lives on the warehouse. If the question changes every time, it isn't a cube question yet.</li>
+        </ul>
+        <p>
+            <em>Next: another team wants to rebuild the platform your dashboards run on —
+            and the argument is not technical, it is diplomatic.</em>
+        </p>
+    </section>
+
+    <!-- Navigation -->
+    <section class="article-nav">
+        <a href="24-manage-business-expectations.html">
+            <span class="label">← Previous Article</span>
+            <span class="title">24 · Managing Business Expectations</span>
+        </a>
+        <a class="next" href="26-etl-platform-takeover-defense.html">
+            <span class="label">Next Article →</span>
+            <span class="title">26 · Defending the ETL Platform</span>
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 IT English Learning System · Built for HSBC IT Professionals</p>
+    </div>
+</footer>
+<script src="../../assets/js/common.js" defer></script>
+<script src="../../assets/js/ai-config.js" defer></script>
+<script src="../../assets/js/ai-reader.js" defer></script>
+</body>
+</html>

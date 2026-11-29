@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 4: Prompt Engineering Sharing Session 提示词工程分享 | FDE English</title>
+    <meta name="description" content="Prompt Engineering Sharing Session 提示词工程分享 — 🔴 A patterns session: role/context/constraints/few-shot, iterating and debugging prompts, building a team prompt library on Confluence, versioning prompts. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <link rel="canonical" href="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/04-prompt-engineering-sharing.html">
+    <meta name="theme-color" content="#002855">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Article 4: Prompt Engineering Sharing Session 提示词工程分享 | FDE English">
+    <meta property="og:description" content="Prompt Engineering Sharing Session 提示词工程分享 — 🔴 A patterns session: role/context/constraints/few-shot, iterating and debugging prompts, building a team prompt library on Confluence, versioning prompts. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <meta property="og:url" content="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/04-prompt-engineering-sharing.html">
+    <meta property="og:site_name" content="IT English Learning System">
+    <meta property="og:locale" content="en_US">
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/common.css"></head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="brand-mark">IT</span>
+                <span>English Learning System</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../ba/index.html">BA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../developer/index.html">Developer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../tech-lead/index.html">Tech Lead</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../architect/index.html">Architect</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../../fde/index.html">FDE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../pm/index.html">PM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../itso/index.html">CyberSecurity</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../senior-manager/index.html">Senior Manager</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../business/index.html">Business</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../scenarios/index.html">Scenarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<div class="breadcrumb-bar">
+    <div class="container">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.html">FDE</a></li>
+                <li class="breadcrumb-item active">4 · Prompt Engineering Sharing Session</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <h1>Prompt Engineering Sharing Session</h1>
+        <p class="subtitle">Article 4 · Module 1: FDE 与 AI 工作方式 · FDE English</p>
+        <div class="meta">
+            <span>⏱ 12 min read</span>
+            <span>🔴 Advanced</span>
+            <span>🎯 Role / context / constraints / few-shot — then debug, version, share</span>
+        </div>
+    </section>
+
+    <!-- Scenario -->
+    <section class="article-section">
+        <h2>1. Scenario 场景背景</h2>
+        <p>
+            It is <strong>Wednesday afternoon, 3:00 PM HKT</strong>, and Wei is running the thirty-minute
+            <strong>prompt patterns session</strong> that came out of the team huddle in Article 2. The
+            promise on the invite was specific: <em>everyone leaves with one improved prompt</em>. The
+            running example is real team work — generating <strong>reconciliation test cases</strong> for
+            the payments pipeline, where a naive prompt produces plausible-looking nonsense and a
+            structured prompt produces reviewable work.
+        </p>
+        <p>
+            周三下午 3:00（香港时间），Wei 正在主持第 2 篇文章里定下的三十分钟<strong>提示词模式分享</strong>。
+            会议邀请上的承诺很具体：<em>每个人带着一条变好的提示词离开</em>。演示用的是团队的真实工作——
+            为支付管道生成<strong>对账测试用例</strong>：天真的提示词产出看起来像样实则无用的东西，
+            结构化的提示词产出可以进入评审的工作成果。
+        </p>
+        <p>
+            The session has two halves. First, the <strong>anatomy of a prompt</strong>: role, context,
+            constraints, few-shot examples, output format — and why the order matters. Second, the
+            <strong>team prompt library</strong>: how prompts stop being personal tricks and become
+            versioned, owned, reviewed assets on Confluence — because a prompt that lives in one
+            engineer's notebook is a superpower the team never inherits.
+        </p>
+        <p>
+            分享分两半。上半场是<strong>提示词解剖</strong>：角色、上下文、约束、少样本示例、输出格式——
+            以及顺序为什么重要。下半场是<strong>团队提示词库</strong>：让提示词从个人技巧变成 Confluence 上
+            有版本、有负责人、可评审的资产——因为只活在一个工程师笔记里的提示词，是团队永远继承不到的超能力。
+        </p>
+        <p>
+            The cast: <strong>Wei</strong> (FDE, presenting), <strong>Sarah</strong> (Delivery Manager),
+            <strong>Tom</strong> (Senior Engineer), <strong>Priya</strong> (Operations interface).
+        </p>
+        <p>
+            出场人物：<strong>Wei</strong>（FDE，主讲）、<strong>Sarah</strong>（交付经理）、
+            <strong>Tom</strong>（高级工程师）、<strong>Priya</strong>（运营对接人）。
+        </p>
+    </section>
+
+    <!-- Dialogue -->
+    <section class="article-section">
+        <h2>2. Dialogue 英文对话</h2>
+
+        <h3>🕐 3:00 PM HKT — The Anatomy of a Prompt 提示词解剖</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">The invite promised one improved prompt per person, so let's do this on a real example. Here's the weak version: <em>"Write test cases for reconciliation."</em> And here's the output: twelve generic test cases, one of which invents a field that doesn't exist in our file format. <em>A prompt without a worked example is a wish, not a spec.</em></span><span class="cn">邀请上承诺每人带走一条变好的提示词，所以我们直接上真实例子。这是弱版本：<em>"为对账写测试用例。"</em>这是它的产出：十二条泛泛的用例，其中一条还编造了我们文件格式里根本不存在的字段。<em>没有完整示例的提示词只是愿望，不是规格。</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Now the structured version — five parts, in this order. <strong>Role:</strong> "You are a QA engineer for a payments pipeline." <strong>Context:</strong> the file format, the reconciliation rules, what yesterday's mismatch looked like. <strong>Constraints:</strong> only fields from this schema; every case must state expected vs actual; <em>do not invent fields</em>. <strong>Examples:</strong> two complete test cases in the exact house style. <strong>Output format:</strong> a table — name, given, when, then. <em>Start with role, context, constraints — in that order.</em></span><span class="cn">现在是结构化版本——五个部分，按这个顺序。<strong>角色：</strong>"你是支付管道的 QA 工程师"。<strong>上下文：</strong>文件格式、对账规则、昨天 mismatch 长什么样。<strong>约束：</strong>只允许用本 schema 里的字段；每条用例都要写预期与实际；<em>不许编造字段</em>。<strong>示例：</strong>两条完整用例，严格按团队内部风格。<strong>输出格式：</strong>表格——名称、给定、当、则。<em>先写角色、上下文、约束——按这个顺序。</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Question on the examples part. Why do the two worked examples matter so much? The constraints already say "only fields from the schema".</span><span class="cn">问一下示例部分。为什么那两条完整示例这么关键？约束里已经写了"只许用 schema 里的字段"。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Because the model is a mirror before it is a reasoner: <em>show two worked examples and it mirrors the format</em> — naming conventions, level of detail, even how we phrase "given/when/then". Constraints say what is forbidden; examples show what "good" looks like. You need both, and honestly the examples carry more weight per word.</span><span class="cn">因为模型首先是镜子，其次才是推理器：<em>给它两条完整示例，它就会照着格式输出</em>——命名习惯、细节程度、连"given/when/then"的措辞都会跟。约束告诉它什么被禁止，示例告诉它"好"长什么样。两者都要，而且说实话，示例每个字承载的信息量更大。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">And on the constraints — should they be long? I tend to write paragraphs of instructions.</span><span class="cn">约束那部分——要写很长吗？我习惯写一大段说明。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Short and negative beats long and positive: <em>negative constraints work better than long instructions</em> — "do not invent fields", "do not summarise beyond the given transcript". One sentence each, verifiable, and the model checks itself against them. A paragraph of positive encouragement is decoration.</span><span class="cn">短而否定胜过长而肯定：<em>否定式约束比长篇说明更管用</em>——"不许编造字段"、"不许超出给定纪要做总结"。每条一句话、可核验，模型会拿它们自查。一段正面鼓励性质的文字只是装饰。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Let me push on iteration, then. First run of your structured prompt still got the currency handling wrong on the amendment cases. <em>What's the debugging move there?</em></span><span class="cn">那我追问迭代。你的结构化提示词第一轮跑出来，改单用例的币种处理还是错的。<em>这种时候调试动作是什么？</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en"><em>Treat a bad output like a test failure, not a mystery.</em> Read it as a QA: which constraint did it violate? It summarised currency from context instead of reading it from the record — so I added one <em>worked example</em> where the currency comes from the record, and nothing else. <em>Change one variable at a time, or you learn nothing</em> — if you edit three things and it improves, you don't know which one fixed it. Second run: correct on all twenty sample cases.</span><span class="cn"><em>把坏的输出当成测试失败，而不是玄学。</em>用 QA 的眼睛读它：违反了哪条约束？它从上下文里"总结"了币种，而不是从记录里读——所以我加了一条币种取自记录的<em>完整示例</em>，别的都不动。<em>一次只改一个变量，否则什么也学不到</em>——如果改了三处然后变好了，你不知道是哪一处修好的。第二轮：二十条样本用例全对。</span></span>
+            </div>
+        </div>
+
+        <h3>🕐 3:20 PM HKT — The Team Prompt Library 团队提示词库</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Good session. Now the question that decides whether it sticks: <em>how do we stop everyone solving the same prompt twice?</em> Wei has spent weeks on that reconciliation prompt — Tom shouldn't rebuild it in November.</span><span class="cn">分享很棒。接下来是决定它能不能落地的问题：<em>怎么防止每个人把同一条提示词发明两遍？</em>Wei 在那条对账提示词上花了好几周——Tom 不应该在十一月再造一遍。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">A <strong>prompt library</strong> on Confluence — <em>one page per prompt: name, version, owner, pattern, example</em>. The example is mandatory, because a prompt page without its output sample can't be judged. Structure of the page mirrors the anatomy: role, context, constraints, examples, output format — copy-paste ready.</span><span class="cn">在 Confluence 上建<strong>提示词库</strong>——<em>每条提示词一页：名称、版本、负责人、模式、示例</em>。示例是强制的，因为没有产出样本的提示词页没法判断好坏。页面结构就照解剖顺序来：角色、上下文、约束、示例、输出格式——拿来即用。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">And version it like code. v1.3 with a one-line changelog per edit — <em>prompts are versioned assets; diff them like code.</em> When the reconciliation prompt changed from v1.1 to v1.2, the changelog was literally "added worked example for currency from record". Anyone can see what moved and whether their use case is affected.</span><span class="cn">然后像代码一样做版本管理。v1.3，每次修改配一行变更说明——<em>提示词是版本化资产，像代码一样做差异比较。</em>对账提示词从 v1.1 到 v1.2 的变更说明就是"新增币种取自记录的示例"。谁都能看到动了什么、自己的场景是否受影响。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">Who reviews a prompt change? We don't want one person quietly weakening a prompt everyone depends on.</span><span class="cn">提示词的修改谁审？我们不想让某个人悄悄削弱大家都在依赖的提示词。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Owner plus one reviewer, like a small PR — and the reviewer should be <em>someone who last used the prompt successfully</em>, because they know what "still works" looks like. Shared examples stay <em>synthetic only</em> — no client data in the library, ever.</span><span class="cn">负责人加一名评审，像一个小型 PR——而且评审者最好是<em>最近一次成功用过这条提示词的人</em>，因为他知道"还能用"长什么样。共享示例只用<em>合成数据</em>——提示词库永远不进客户数据。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">One more rule, the retirement rule: <em>if it fails twice after edits, rewrite from the pattern — don't patch.</em> Prompts accumulate scar tissue like any legacy code; at some point the honest move is a clean rewrite from role-context-constraints-examples, not edit number nine.</span><span class="cn">还有一条退役规则：<em>如果改了两轮还是失败，就按模式重写——不要打补丁。</em>提示词和遗留代码一样会积累伤疤；到某个时刻，诚实的做法是从"角色-上下文-约束-示例"干净重写，而不是打第九个补丁。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Homework, then: everyone improves <strong>one real prompt</strong> this week using the anatomy, and logs it in the library with a version number. Wei, seed it with the reconciliation one — call it the reference implementation.</span><span class="cn">那么作业：本周每人用这套解剖改进<strong>一条真实提示词</strong>，带上版本号登记进库。Wei，把对账那条放进去当参考实现。</span></span>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-title">📋 Prompt Anatomy Card 提示词解剖卡</div>
+            <ul>
+                <li><strong>ROLE:</strong> "You are a QA engineer for a payments pipeline." — 角色：给模型一个职业身份。</li>
+                <li><strong>CONTEXT:</strong> file format, reconciliation rules, yesterday's mismatch. — 上下文：判断所需的全部事实。</li>
+                <li><strong>CONSTRAINTS:</strong> negative, one line each — "do not invent fields." — 约束：否定式、每条一行、可核验。</li>
+                <li><strong>EXAMPLES:</strong> two complete worked examples in house style. — 示例：两条完整样例，团队风格。</li>
+                <li><strong>OUTPUT:</strong> table — name, given, when, then. — 输出格式：明确到列名。</li>
+            </ul>
+            <p>Five parts, one order: role → context → constraints → examples → output. Debug by changing one part at a time. 五个部分、一个顺序。调试时一次只动一部分。</p>
+        </div>
+    </section>
+
+    <!-- Translation -->
+    <section class="article-section">
+        <h2>3. Full Chinese Translation 对话完整中文翻译</h2>
+        <div class="translation-block">
+            <div class="label">🀄 完整中文翻译 · Full Chinese Translation</div>
+            <p><strong>15:00 提示词解剖 —</strong> Wei：邀请上承诺每人带走一条变好的提示词，所以我们直接上真实例子。这是弱版本："为对账写测试用例。"这是它的产出：十二条泛泛的用例，其中一条还编造了我们文件格式里根本不存在的字段。没有完整示例的提示词只是愿望，不是规格。Wei：现在是结构化版本——五个部分，按这个顺序。角色："你是支付管道的 QA 工程师"。上下文：文件格式、对账规则、昨天 mismatch 长什么样。约束：只允许用本 schema 里的字段；每条用例都要写预期与实际；不许编造字段。示例：两条完整用例，严格按团队内部风格。输出格式：表格——名称、给定、当、则。先写角色、上下文、约束——按这个顺序。Tom：问一下示例部分。为什么那两条完整示例这么关键？约束里已经写了"只许用 schema 里的字段"。Wei：因为模型首先是镜子，其次才是推理器：给它两条完整示例，它就会照着格式输出——命名习惯、细节程度、连"given/when/then"的措辞都会跟。约束告诉它什么被禁止，示例告诉它"好"长什么样。两者都要，而且说实话，示例每个字承载的信息量更大。Priya：约束那部分——要写很长吗？我习惯写一大段说明。Wei：短而否定胜过长而肯定：否定式约束比长篇说明更管用——"不许编造字段"、"不许超出给定纪要做总结"。每条一句话、可核验，模型会拿它们自查。一段正面鼓励性质的文字只是装饰。Tom：那我追问迭代。你的结构化提示词第一轮跑出来，改单用例的币种处理还是错的。这种时候调试动作是什么？Wei：把坏的输出当成测试失败，而不是玄学。用 QA 的眼睛读它：违反了哪条约束？它从上下文里"总结"了币种，而不是从记录里读——所以我加了一条币种取自记录的完整示例，别的都不动。一次只改一个变量，否则什么也学不到——如果改了三处然后变好了，你不知道是哪一处修好的。第二轮：二十条样本用例全对。</p>
+            <p><strong>15:20 团队提示词库 —</strong> Sarah：分享很棒。接下来是决定它能不能落地的问题：怎么防止每个人把同一条提示词发明两遍？Wei 在那条对账提示词上花了好几周——Tom 不应该在十一月再造一遍。Wei：在 Confluence 上建提示词库——每条提示词一页：名称、版本、负责人、模式、示例。示例是强制的，因为没有产出样本的提示词页没法判断好坏。页面结构就照解剖顺序来：角色、上下文、约束、示例、输出格式——拿来即用。Tom：然后像代码一样做版本管理。v1.3，每次修改配一行变更说明——提示词是版本化资产，像代码一样做差异比较。对账提示词从 v1.1 到 v1.2 的变更说明就是"新增币种取自记录的示例"。谁都能看到动了什么、自己的场景是否受影响。Priya：提示词的修改谁审？我们不想让某个人悄悄削弱大家都在依赖的提示词。Wei：负责人加一名评审，像一个小型 PR——而且评审者最好是最近一次成功用过这条提示词的人，因为他知道"还能用"长什么样。共享示例只用合成数据——提示词库永远不进客户数据。Wei：还有一条退役规则：如果改了两轮还是失败，就按模式重写——不要打补丁。提示词和遗留代码一样会积累伤疤；到某个时刻，诚实的做法是从"角色-上下文-约束-示例"干净重写，而不是打第九个补丁。Sarah：那么作业：本周每人用这套解剖改进一条真实提示词，带上版本号登记进库。Wei，把对账那条放进去当参考实现。</p>
+        </div>
+    </section>
+
+    <!-- Key Phrases -->
+    <section class="article-section">
+        <h2>4. Key Phrases 关键句型</h2>
+        <ul class="phrase-list">
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Start with role, context, constraints — in that order.</em></span>
+                <span class="chinese">先写角色、上下文、约束——按这个顺序。</span>
+                <span class="note">"In that order" matters because models weight early tokens more heavily. The phrase turns a preference into an instruction — exactly what a session attendee needs to reproduce the result.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Show two worked examples and it mirrors the format.</em></span>
+                <span class="chinese">给两条完整示例，它就会照着格式输出。</span>
+                <span class="note">"Worked example" = a complete, correct specimen, not a sketch. "Mirrors the format" explains <em>why</em> examples work — mechanism, not magic, which is what makes the tip teachable.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Negative constraints work better than long instructions.</em></span>
+                <span class="chinese">否定式约束比长篇说明更管用。</span>
+                <span class="note">"Do not invent fields" is checkable; "please be careful with the schema" is not. Comparative form ("work better than") frames it as engineering experience, not opinion.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag gold">CASUAL</span> <em>Treat a bad output like a test failure, not a mystery.</em></span>
+                <span class="chinese">把坏的输出当成测试失败，而不是玄学。</span>
+                <span class="note">The debugging mindset in one clause. Engineers already own the test-failure discipline — this sentence just transfers it to prompts, which is why it lands.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Change one variable at a time, or you learn nothing.</em></span>
+                <span class="chinese">一次只改一个变量，否则什么也学不到。</span>
+                <span class="note">Experimental discipline applied to prompting. Without it, improvements are luck and regressions are mysteries — and neither is repeatable or shareable.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>A prompt without a worked example is a wish, not a spec.</em></span>
+                <span class="chinese">没有完整示例的提示词只是愿望，不是规格。</span>
+                <span class="note">The "X, not Y" frame again — wish versus spec. Quotable enough to put on the library's landing page as the house motto.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Prompts are versioned assets — diff them like code.</em></span>
+                <span class="chinese">提示词是版本化资产——像代码一样做差异比较。</span>
+                <span class="note">"Versioned asset" is the phrase that gets prompts into governance conversations. Once a prompt is an asset, it can have an owner, a version and a review — once it's a trick, it can't.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>One page per prompt: name, version, owner, pattern, example.</em></span>
+                <span class="chinese">每条提示词一页：名称、版本、负责人、模式、示例。</span>
+                <span class="note">The library's minimum viable page. Listing the fields aloud — as a spec, not a suggestion — is what makes people actually build pages that way.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>If it fails twice after edits, rewrite from the pattern — don't patch.</em></span>
+                <span class="chinese">如果改了两轮还失败，就按模式重写——不要打补丁。</span>
+                <span class="note">The retirement rule, borrowed from tech-debt practice. "Twice" gives an objective trigger, so nobody has to argue about when a prompt is beyond saving.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Synthetic data only in shared examples.</em></span>
+                <span class="chinese">共享示例里只允许用合成数据。</span>
+                <span class="note">The library's data rule in four words. "Synthetic only" is shorter and harder to argue with than "please avoid real client data where possible".</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Vocabulary -->
+    <section class="article-section">
+        <h2>5. Vocabulary 词汇表</h2>
+        <ul class="vocab-list">
+            <li><strong>Prompt</strong> n. 提示词 The full input given to a model to produce an output. 例句: <em>The weak prompt produced twelve generic test cases and one invented field.</em></li>
+            <li><strong>Prompt engineering</strong> n. 提示词工程 Designing, testing and maintaining prompts as repeatable engineering artefacts. 例句: <em>Prompt engineering is debugging with words instead of breakpoints.</em></li>
+            <li><strong>Role (persona)</strong> n. 角色设定 The professional identity assigned to the model — "You are a QA engineer…" 例句: <em>The role line alone removed half the generic filler.</em></li>
+            <li><strong>Context</strong> n. 上下文 The facts the model needs to judge: formats, rules, recent history. 例句: <em>Context is where most weak prompts quietly fail.</em></li>
+            <li><strong>Constraint</strong> n. 约束 A short, checkable rule limiting the output — often best phrased negatively. 例句: <em>"Do not invent fields" — the constraint that saved the schema.</em></li>
+            <li><strong>Few-shot example</strong> n. 少样本示例 One or more complete input-output specimens included in the prompt. 例句: <em>Two few-shot examples did more than a paragraph of instructions.</em></li>
+            <li><strong>Worked example</strong> n. 完整示例 A fully worked specimen in house style, not a sketch. 例句: <em>Every library page must carry at least one worked example.</em></li>
+            <li><strong>Output format</strong> n. 输出格式 The explicit shape of the expected answer — table columns, sections, length. 例句: <em>Specifying the output format down to the column names ended the formatting roulette.</em></li>
+            <li><strong>Prompt debugging</strong> n. 提示词调试 Treating bad output as a reproducible failure: diagnose, change one variable, retest. 例句: <em>Prompt debugging found the missing constraint in one iteration.</em></li>
+            <li><strong>Prompt library</strong> n. 提示词库 A shared, indexed collection of versioned prompts with owners and examples. 例句: <em>The prompt library lives on Confluence, one page per prompt.</em></li>
+            <li><strong>Versioning</strong> n. 版本管理 Numbered states of a prompt with a changelog per edit. 例句: <em>Versioning turned our best prompt from folklore into an asset.</em></li>
+            <li><strong>Synthetic data</strong> n. 合成数据 Artificially generated data that mimics structure without containing real client information. 例句: <em>Synthetic data only in shared examples — no exceptions, ever.</em></li>
+        </ul>
+    </section>
+
+    <!-- Grammar Notes -->
+    <section class="article-section">
+        <h2>6. Grammar Notes 语法点</h2>
+
+        <h3>① Comparatives as engineering claims 比较级承载工程结论</h3>
+        <p>
+            Sharing techniques sounds strongest as <strong>X works better than Y</strong>: <em>negative
+            constraints work better than long instructions; two examples do more than a paragraph of
+            praise.</em> The comparative frames the claim as measured experience rather than taste, and it
+            invites the useful follow-up — "better on what measure?" — which is exactly the discussion a
+            good session wants.
+        </p>
+        <p>分享技巧时最有力的句式是<strong>"X 比 Y 更管用"</strong>：<em>negative constraints work better than long instructions.</em>比较级把结论包装成"被测出来的经验"而不是个人口味，并自然引出有价值的追问——"在什么指标上更好？"——这正是好分享想要引发的讨论。</p>
+
+        <h3>② Code metaphors 代码隐喻</h3>
+        <p>
+            Prompting borrows the engineer's vocabulary wholesale: <em>diff the prompt, version it, debug
+            it, refactor it, retire it, patch it.</em> These metaphors are not decoration — each one
+            imports a discipline. "Diff like code" implies changelogs; "don't patch, rewrite" implies
+            technical-debt judgement; "reference implementation" implies a tested exemplar others copy.
+            Use the metaphor whose discipline you actually want.
+        </p>
+        <p>提示词工程整套借用了工程师词汇：<em>diff、version、debug、refactor、retire、patch。</em>这些隐喻不是装饰——每个都自带一套纪律。"像代码一样 diff"意味着变更日志；"不打补丁、重写"意味着技术债判断；"参考实现"意味着经过测试、供人照抄的范例。你想要哪套纪律，就用哪个隐喻。</p>
+
+        <h3>③ "Or you learn nothing" — conditional warnings 条件式警告</h3>
+        <p>
+            The pattern <strong>do X, or consequence</strong> (<em>change one variable at a time, or you
+            learn nothing</em>) is a compact way to attach stakes to advice. It is firmer than "it's better
+            to…" and softer than "never do Y". The consequence should be about the <em>outcome</em>
+            (learning, reliability, auditability), not about blame — that keeps the warning engineering
+            rather than moralising.
+        </p>
+        <p>"做 X，否则后果"（<em>change one variable at a time, or you learn nothing</em>）是给建议附上代价的紧凑句式。它比"最好……"更硬，比"永远不要……"更软。后果要落在<em>结果</em>上（学习、可靠性、可审计），而不是落在追责上——这样警告才是工程性的，而不是说教。</p>
+    </section>
+
+    <!-- Cultural Tips -->
+    <section class="article-section">
+        <h2>7. Cultural Tips 文化 / 职场 Tips</h2>
+        <div class="tip-box">
+            <div class="tip-title">🚨 Show the Failure, Then the Fix 先展示失败，再展示修复</div>
+            <p>
+                Notice Wei's teaching order: weak prompt → embarrassing output → structured prompt →
+                verified output. Presenting the failure first does two things: it makes the audience feel
+                the problem they actually have, and it gives everyone permission to admit their own weak
+                prompts. Sessions that only show polished results teach admiration; sessions that show the
+                debugging path teach <strong>method</strong>.
+            </p>
+        </div>
+        <div class="warning-box">
+            <div class="title">⚠️ Library Hygiene 提示词库卫生</div>
+            <ul>
+                <li><strong>No client data in shared examples</strong> — synthetic data only, even when the real example would teach faster.</li>
+                <li><strong>Every page has a named owner.</strong> Ownerless prompts decay silently; owned prompts get fixed.</li>
+                <li><strong>Reviewer = last successful user.</strong> Recent success is the only reliable evidence that a prompt still works.</li>
+            </ul>
+        </div>
+        <div class="success-box">
+            <div class="title">✅ From Personal Tricks to Team Assets 从个人技巧到团队资产</div>
+            <p>
+                The cultural shift in this article is ownership of words. Engineers readily version code
+                and review PRs; prompts deserve the same dignity, because in an AI-delivery team the
+                prompt <em>is</em> part of the production system. When Tom says <em>"prompts are versioned
+                assets"</em>, he is proposing a governance stance, not a filing habit — and in a bank,
+                governance stances are exactly the things that survive reorganisations.
+            </p>
+        </div>
+    </section>
+
+    <!-- Practice -->
+    <section class="article-section">
+        <h2>8. Practice 练习题</h2>
+        <div class="practice-block">
+            <div class="practice-title">✍️ Practice Drills</div>
+
+            <div class="practice-item">
+                <div class="question">Q1. Rewrite the weak prompt into the five-part anatomy</div>
+                <p>把弱提示词改写成五段式结构化提示词（角色/上下文/约束/示例/输出格式）。弱提示词：<em>"Help me summarise this incident channel."</em></p>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    "<strong>ROLE:</strong> You are an incident scribe for a payments operations team.<br>
+                    <strong>CONTEXT:</strong> You are given an export of the incident channel for INC-48213, including timestamps in HKT, coordinator decisions and action assignments.<br>
+                    <strong>CONSTRAINTS:</strong> Do not invent events that are not in the log. Do not merge distinct decisions. Every action line must cite the message timestamp it came from.<br>
+                    <strong>EXAMPLES:</strong> [two complete incident summaries in house style — timeline, decisions, actions with owners]<br>
+                    <strong>OUTPUT:</strong> three sections — Timeline (timestamped), Decisions, Actions (owner + due date).<br>
+                    Notice the pattern: role, context, constraints, examples, output — <em>in that order</em>, with constraints phrased negatively."
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q2. Spot the strongest debugging move</div>
+                <p>提示词生成的测试用例在"改单记录"上总是漏掉币种校验。以下哪个调试动作最专业？</p>
+                <ol>
+                    <li>Rewrite the whole prompt from scratch immediately.</li>
+                    <li>Add three fixes at once — a stricter constraint, an example, and a longer role description — to save iterations.</li>
+                    <li>Diagnose which constraint was violated, add one worked example where currency is read from the record, change nothing else, retest.</li>
+                    <li>Conclude that AI can't handle amendments and do it manually forever.</li>
+                </ol>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    <p>③ is the strongest. It follows the test-failure discipline: <em>diagnose → change one variable → retest</em>, which produces a reusable finding ("examples carry the format; this failure was a format gap, not a constraint gap"). ① is premature — you discard what already works. ② is the classic anti-pattern: three changes at once means you can't attribute the improvement, and you may have fixed it with the wrong mechanism. ④ over-generalises from one fixable failure — exactly the "mystery, not test failure" mindset the session warned against.</p>
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q3. Your turn — draft the library page</div>
+            <p>为你自己的一条真实提示词起草库页面：名称、版本、负责人、模式、示例（示例用合成数据），并用 1–2 句写变更日志。</p>
+                <button class="answer-toggle">Sample Answer</button>
+                <div class="answer">
+                    <p><strong>Name:</strong> Ops Meeting → Decisions &amp; Actions Digest. <strong>Version:</strong> v1.2. <strong>Owner:</strong> Wei (FDE). <strong>Reviewer:</strong> Priya (last successful user). <strong>Pattern:</strong> role + context + negative constraints + one worked example + fixed output format. <strong>Example:</strong> synthetic 10-line meeting transcript with a complete digest in house style. <strong>Constraints:</strong> "Do not invent owners; do not merge distinct decisions; every action must cite its speaker line." <strong>Changelog:</strong> v1.2 — added constraint "every action must cite its speaker line" after v1.1 hallucinated an owner on two actions; retested on 10 synthetic transcripts, all clean.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section class="article-section">
+        <h2>9. The Prompt Library Kit 提示词库搭建包</h2>
+        <p>
+            One Confluence space, three artefacts — that's the whole kit. Anything more elaborate tends to
+            rot; anything less tends to evaporate.
+        </p>
+        <p>
+            一个 Confluence 空间、三样东西——整个搭建包就这么大。更复杂的会腐烂，更简单的会蒸发。
+        </p>
+        <ol>
+            <li>
+                <strong>The page template 页面模板</strong> — Name / version / owner / pattern / constraints
+                / worked example / changelog. Copy-paste ready; examples mandatory and synthetic only.
+                模板字段固定；示例强制且只用合成数据。
+            </li>
+            <li>
+                <strong>The reference implementation 参考实现</strong> — One battle-tested prompt per common
+                task family (test cases, summaries, digests), marked as the house standard. 每类常见任务一条久经考验的提示词，标注为团队标准。
+            </li>
+            <li>
+                <strong>The retirement rule 退役规则</strong> — Two failed iterations after edits ⇒ rewrite
+                from the anatomy, not patch number nine. Every rewrite gets a fresh version and a changelog
+                line explaining what the scar tissue was. 编辑两轮后仍失败 ⇒ 按解剖结构重写；每次重写配新版本号和一行变更说明。
+            </li>
+        </ol>
+        <div class="tip-box">
+            <div class="tip-title">📌 Homework That Compounds 会复利的作业</div>
+            <p>
+                Sarah's homework — <em>everyone improves one real prompt and logs it</em> — is the compounding
+                move: after one week the library has eight pages instead of one, and every future session
+                starts from assets instead of anecdotes.
+            </p>
+            <p>
+                Sarah 布置的作业——<em>每人改进一条真实提示词并登记</em>——是会复利的动作：一周后库里有八页而不是一页，
+                此后的每次分享都从资产出发，而不是从轶事出发。
+            </p>
+        </div>
+    </section>
+
+    <!-- Article Navigation -->
+    <section class="article-nav">
+        <a href="03-ai-use-case-brainstorm.html">
+            <span class="label">← Previous</span>
+            <span class="title">3 · AI Use Case Brainstorm for Bank Operations</span>
+        </a>
+        <a class="next" href="05-ai-skills-and-agents.html">
+            <span class="label">Next Article →</span>
+            <span class="title">5 · Skills and Agents in Practice</span>
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 IT English Learning System · Built for HSBC IT Professionals</p>
+    </div>
+</footer>
+<script src="../../assets/js/common.js" defer></script>
+<script src="../../assets/js/ai-config.js" defer></script>
+<script src="../../assets/js/ai-reader.js" defer></script>
+</body>
+</html>

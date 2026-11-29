@@ -7,8 +7,8 @@
 ![Tech](https://img.shields.io/badge/Tech-HTML5%20%2B%20CSS3%20%2B%20Vanilla%20JS-blue)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20%E2%80%94%20no%20CDN-success)
 ![No Build](https://img.shields.io/badge/Build-None-success)
-![Articles](https://img.shields.io/badge/Articles-233-orange)
-![Roles](https://img.shields.io/badge/Roles-8%20%2B%203%20Scenario%20Series-purple)
+![Articles](https://img.shields.io/badge/Articles-244-orange)
+![Roles](https://img.shields.io/badge/Roles-9%20%2B%203%20Scenario%20Series-purple)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
@@ -28,9 +28,9 @@
 
 ## ✨ 项目简介 / About
 
-本系统专为 **外企银行 IT 从业者** 设计，覆盖 **八大 IT 角色** 与 **三大通用场景系列** 共 233 篇文章，聚焦 **实用口语** 表达。每篇文章都包含真实业务场景、英文对话、关键句型、词汇、语法点与练习题。
+本系统专为 **外企银行 IT 从业者** 设计，覆盖 **九大 IT 角色** 与 **三大通用场景系列** 共 244 篇文章，聚焦 **实用口语** 表达。每篇文章都包含真实业务场景、英文对话、关键句型、词汇、语法点与练习题。
 
-This learning system is designed for **IT professionals working in foreign banks**. It covers daily English communication across **eight core IT roles** plus **three cross-role scenario series** — 233 articles in total, with a strong focus on **practical speaking** in real workplace contexts.
+This learning system is designed for **IT professionals working in foreign banks**. It covers daily English communication across **nine core IT roles** plus **three cross-role scenario series** — 244 articles in total, with a strong focus on **practical speaking** in real workplace contexts.
 
 ## 🎯 核心特色 / Features
 
@@ -39,10 +39,10 @@ This learning system is designed for **IT professionals working in foreign banks
 | 🏦 **真实业务场景** | SWIFT、KYC、AML、PCI-DSS 等外企银行专有术语 |
 | 🗣️ **实用口语优先** | 每篇文章均配 1 段英文对话 + 紧跟小字体中文解读 |
 | 🔊 **语音朗读 TTS** | 整篇对话由 **AI 神经语音 MP3** 朗读，逐句/句型/词汇由浏览器 TTS 朗读，自动兜底（详见下方专节） |
-| 👥 **八大角色全覆盖** | BA / Developer / Tech Lead / Architect / PM / CyberSecurity&IAM / Senior Manager / Business Sponsor |
+| 👥 **九大角色全覆盖** | BA / Developer / Tech Lead / Architect / FDE / PM / CyberSecurity&IAM / Senior Manager / Business Sponsor |
 | 🧭 **通用场景系列** | 求职面试 · 入职30天生存英语 · 职场社交 Small Talk（跨角色） |
 | 📚 **五大训练模块** | Daily Standup · Meeting · Written · Difficult Conversations · Banking Context |
-| 📶 **四级难度分级** | 🟢 Beginner-friendly / 🟡 Intermediate / 🔴 Advanced / 🔴 Expert（全部 173 篇角色文章已标注） |
+| 📶 **四级难度分级** | 🟢 Beginner-friendly / 🟡 Intermediate / 🔴 Advanced / 🔴 Expert（全部 180 篇角色文章已标注） |
 | 🤖 **AI 阅读助手** | 自带 API Key 即可在每篇文章调用 AI 翻译、角色扮演、出题（DeepSeek / OpenAI / Kimi / Qwen / GLM） |
 | 🔍 **SEO 就绪** | 每页 meta description / Open Graph / canonical / sitemap.xml / robots.txt / favicon / 404 页 |
 | 🚀 **现代性能** | 全站无 jQuery、无 Bootstrap，脚本 defer 加载，自研静态资源仅 4 个（1 CSS + 3 JS） |
@@ -77,7 +77,7 @@ it-english/
 ├── sitemap.xml / robots.txt      # SEO
 ├── assets/
 │   ├── css/common.css            # 现代化公共样式（设计令牌、毛玻璃导航、卡片体系）
-│   ├── js/common.js              # 公共脚本（原生JS：角色下拉导航、语音朗读TTS、答案开关、返回顶部、QR lightbox、footer注入）
+│   ├── js/common.js              # 公共脚本（原生JS：角色下拉导航、语音朗读TTS、答案开关、返回顶部、QR lightbox、footer注入、百度统计统一注入）
 │   ├── js/ai-config.js           # AI 服务配置（BYO Key，localStorage）
 │   ├── js/ai-reader.js           # AI 翻译 / 角色扮演 / 出题
 │   └── images/favicon.svg        # 站点图标
@@ -85,7 +85,8 @@ it-english/
 ├── ba/                           # 📊 业务分析师（21 篇）
 ├── developer/                    # 💻 开发者（22 篇）
 ├── tech-lead/                    # 🛠️ 技术负责人（26 篇，已统一编号）
-├── architect/                    # 🏗️ 架构师（24 篇）
+├── architect/                    # 🏗️ 架构师（28 篇，含 CIB ETL Dashboard 平台系列）
+├── fde/                          # 🚀 FDE 前向部署工程师（7 篇，AI 落地交付专题）
 ├── pm/                           # 📅 项目经理（20 篇）
 ├── itso/                         # 🔐 网络安全与身份管理（20 篇）
 ├── senior-manager/               # 👔 董事总经理 / 总监（20 篇）
@@ -100,16 +101,17 @@ it-english/
 
 每个板块目录都包含：
 - `index.html` — 板块入口 + 文章导航（按模块分组，含各角色 Module 6 进阶场景）
-- `articles/01-*.html` 起 — 各角色 20~26 篇文章
+- `articles/01-*.html` 起 — 各角色 20~28 篇文章（FDE 7 篇专题）
 
-## 🎓 八大角色 / Eight Roles
+## 🎓 九大角色 / Nine Roles
 
 | 角色 | Role | 重点场景 |
 |---|---|---|
 | **BA** 业务分析师 | Business Analyst | 需求澄清、JAD 会议、BRD/FRD、UAT 管理 |
 | **Developer** 开发者 | Developer | 日常站会、Code Review、事故沟通、跨时区协作 |
 | **Tech Lead** 技术负责人 | Technical Lead | 技术决策、Sprint Planning、Tech Debt 管理 |
-| **Architect** 架构师 | Architect | 架构评审、Solution Design、NFR、Cloud Migration |
+| **Architect** 架构师 | Architect | 架构评审、Solution Design、NFR、Cloud Migration、ETL/OLAP 平台 |
+| **FDE** 前向部署工程师 | Forward Deployed Engineer | AI 使用讨论、Prompt 工程、Agent Skills、AI Usage 复盘、AI Hackathon 与 POC |
 | **PM** 项目经理 | Project Manager | SteerCo 汇报、RAID 管理、风险升级、预算跟踪 |
 | **CyberSecurity&IAM** 网络安全与身份管理 | CyberSecurity & IAM | PCI-DSS、GDPR 合规、Audit 访谈、漏洞管理、MFA/PAM |
 | **Senior Manager** 董事总经理/总监 | Senior Manager | SteerCo、Board 汇报、IT 战略、继任规划 |
@@ -129,7 +131,7 @@ it-english/
 2. **Dialogue 英文对话** — 双行对照（英文 + 小字体中文）
 3. **Key Phrases 关键句型** — 6-10 个高频表达 + 用法说明
 4. **Vocabulary 词汇表** — 专业术语 + 中文释义
-5. **Grammar Notes 语法点** — 真实场景中的语法现象（173 篇角色文章已全部配齐）
+5. **Grammar Notes 语法点** — 真实场景中的语法现象（180 篇角色文章已全部配齐）
 6. **Cultural Tips 文化 Tips** — 中外职场文化差异、避坑指南
 7. **Practice 练习题** — 翻译、找错、角色扮演（Show Answer 可展开）
 
@@ -150,7 +152,7 @@ it-english/
 - ✅ 双击 `index.html` 即可浏览
 - ✅ 适合作为学习材料长期保存
 - ✅ 部署到 GitHub Pages / Gitee Pages 零成本
-- ✅ `tools/` 内的 Perl 批量脚本负责跨 247 个页面的幂等批量修改，兼得"无构建"与"可维护"
+- ✅ `tools/` 内的批量脚本（Perl 批处理 + Node TTS 生成）负责跨 259 个页面的幂等批量修改，兼得"无构建"与"可维护"
 
 ## 🚀 快速开始 / Getting Started
 
@@ -197,7 +199,7 @@ php -S localhost:8000
 
 ## 🧰 维护工具 / Maintenance Tools
 
-`tools/` 目录包含幂等的批量维护脚本（Perl，Git Bash 自带解释器）：
+`tools/` 目录包含幂等的批量维护脚本（Perl 批处理 + Node 语音生成，Git Bash 自带 Perl 解释器）：
 
 | 脚本 | 用途 |
 |---|---|
@@ -209,6 +211,8 @@ php -S localhost:8000
 | `batch_optimize.pl` | 全站导航同步 / SEO 头注入 / defer / CDN 清洗（幂等） |
 | `gen_extras.pl` | 重新生成 sitemap.xml / robots.txt / 404.html |
 | `check_links.pl` | 全站死链检查 |
+| `tts/generate.js` | 🎙️ AI 语音生成（msedge-tts，每篇文章一个 `full.mp3` 至 `assets/audio/`；断点续跑，支持 `--role/--limit` 小范围试跑） |
+| `serve.ps1` | 本地静态服务器（PowerShell 一键起站） |
 
 ## 📅 学习路径建议 / Learning Path
 

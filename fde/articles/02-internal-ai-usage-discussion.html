@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 2: Internal Discussion: How We Use AI Daily 内部讨论：我们日常如何用 AI | FDE English</title>
+    <meta name="description" content="Internal Discussion: How We Use AI Daily 内部讨论：我们日常如何用 AI — 🟡 A team huddle sharing real AI workflows: coding assistant, code review prep, meeting summaries, legacy script translation — plus data etiquette. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <link rel="canonical" href="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/02-internal-ai-usage-discussion.html">
+    <meta name="theme-color" content="#002855">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Article 2: Internal Discussion: How We Use AI Daily 内部讨论：我们日常如何用 AI | FDE English">
+    <meta property="og:description" content="Internal Discussion: How We Use AI Daily 内部讨论：我们日常如何用 AI — 🟡 A team huddle sharing real AI workflows: coding assistant, code review prep, meeting summaries, legacy script translation — plus data etiquette. Bilingual dialogue, key phrases, vocabulary and practice for HSBC FDE English.">
+    <meta property="og:url" content="https://moshowgame.github.io/IT-English-Learning-System/fde/articles/02-internal-ai-usage-discussion.html">
+    <meta property="og:site_name" content="IT English Learning System">
+    <meta property="og:locale" content="en_US">
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/common.css"></head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="brand-mark">IT</span>
+                <span>English Learning System</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../ba/index.html">BA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../developer/index.html">Developer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../tech-lead/index.html">Tech Lead</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../architect/index.html">Architect</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../../fde/index.html">FDE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../pm/index.html">PM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../itso/index.html">CyberSecurity</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../senior-manager/index.html">Senior Manager</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../business/index.html">Business</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../scenarios/index.html">Scenarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<div class="breadcrumb-bar">
+    <div class="container">
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.html">FDE</a></li>
+                <li class="breadcrumb-item active">2 · Internal Discussion: How We Use AI Daily</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <h1>Internal Discussion: How We Use AI Daily</h1>
+        <p class="subtitle">Article 2 · Module 1: FDE 与 AI 工作方式 · FDE English</p>
+        <div class="meta">
+            <span>⏱ 11 min read</span>
+            <span>🟡 Intermediate</span>
+            <span>🤖 Real workflows, real limits: sharing daily AI usage — and the etiquette around it</span>
+        </div>
+    </section>
+
+    <!-- Scenario -->
+    <section class="article-section">
+        <h2>1. Scenario 场景背景</h2>
+        <p>
+            It is <strong>Tuesday morning, 9:30 AM HKT</strong>, and the squad's weekly huddle has one
+            agenda item: <strong>one real AI workflow each — not aspirations</strong>. Sarah noticed that
+            everyone <em>claims</em> to use AI, but nobody knows what anyone else actually does with it.
+            The goal today is concrete: name the tool, name the task, name the guardrail. By the end of
+            the huddle the team should have a shared picture of daily usage — and a shared list of
+            <em>what never goes into a public model</em>.
+        </p>
+        <p>
+            周二早上 9:30（香港时间），小组周会只有一个议题：<strong>每人分享一个真实的 AI 工作流——不谈愿景</strong>。
+            Sarah 发现每个人都说自己在用 AI，但没人知道别人到底拿它做什么。今天的目标很具体：说出工具、说出任务、
+            说出护栏。会议结束时，团队要对日常使用有一张共同的图——以及一份共同的<em>"什么绝不进公共模型"</em>清单。
+        </p>
+        <p>
+            Sharing workflows does two things at once. It <strong>levels up the team</strong> — Priya's
+            meeting-summary trick saves Tom ten minutes a day once he hears it — and it
+            <strong>surfaces the risky habits</strong> before an incident does: someone pasting production
+            logs into a public chatbot is a data-policy problem nobody sees until it is shared out loud.
+        </p>
+        <p>
+            分享工作流同时做两件事。它<strong>拉齐团队水位</strong>——Priya 的会议纪要技巧一旦被 Tom 听到，
+            他每天能省十分钟；它也<strong>提前暴露危险习惯</strong>：有人把生产日志粘进公共聊天机器人，
+            在说出口之前，没人会知道这是一个数据政策问题。
+        </p>
+        <p>
+            The cast: <strong>Sarah</strong> (Delivery Manager), <strong>Wei</strong> (FDE),
+            <strong>Tom</strong> (Senior Engineer), and <strong>Priya</strong> (Operations interface).
+        </p>
+        <p>
+            出场人物：<strong>Sarah</strong>（交付经理）、<strong>Wei</strong>（FDE）、
+            <strong>Tom</strong>（高级工程师）、<strong>Priya</strong>（运营对接人）。
+        </p>
+    </section>
+
+    <!-- Dialogue -->
+    <section class="article-section">
+        <h2>2. Dialogue 英文对话</h2>
+
+        <h3>🕐 9:30 AM HKT — Workflow Round-Robin 工作流圆桌</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">One agenda item today: <em>one real AI workflow each — not aspirations.</em> Tool, task, guardrail. Ninety seconds per person, and "I use it for coding" doesn't count — that's a horoscope, not a workflow.</span><span class="cn">今天只有一个议题：<em>每人一个真实的 AI 工作流——不谈愿景。</em>工具、任务、护栏。每人九十秒，"我用 AI 写代码"不算——那是星座运势，不是工作流。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Fine. I use the coding assistant for <em>unit-test scaffolding</em> — it generates table-driven tests from the method signature, I review the diff like any other code. Guardrail: <em>it drafts the tests; I still own the diff.</em> Last month it missed a null-boundary case, which is exactly why it doesn't sign anything.</span><span class="cn">行。我用编码助手做<em>单元测试脚手架</em>——它根据方法签名生成表驱动测试，我像审普通代码一样审它的 diff。护栏：<em>它负责起草测试，diff 的责任还是在我。</em>上个月它漏了一个空值边界，这正是它没有签字权的原因。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Two workflows. First, <em>code-review prep</em>: before I open a PR, I paste the diff into the approved assistant and ask for a risk list — concurrency, error handling, boundary cases. It's a <em>junior pair programmer, not a sign-off</em>, but it catches the boring stuff so reviewers can spend time on design. Second, <em>translating legacy scripts</em>: I'm converting old shell jobs into documented Python — the assistant does the first pass, I verify every command against the original behaviour.</span><span class="cn">两个。第一，<em>代码评审准备</em>：开 PR 之前，我把 diff 粘进获批的助手，让它列一份风险清单——并发、错误处理、边界。它是个<em>初级结对程序员，没有签字权</em>，但它把无聊的部分先抓出来，让评审能把时间花在设计上。第二，<em>翻译遗留脚本</em>：我在把老的 shell 作业转成带文档的 Python——助手做第一遍，我逐条命令对照原始行为做核验。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">Operations side, three things. <em>Meeting summaries</em>: with consent, I run the recording through the approved tool and turn the transcript into decisions and action owners. <em>Status reports</em>: I paste the Jira export and ask for a stakeholder-ready paragraph — takes five minutes now, used to be half an hour. And <em>email drafting</em> for routine client updates — I always rewrite the tone before sending.</span><span class="cn">运营侧有三件。一是<em>会议纪要</em>：征得同意后把录音交给获批工具，把转写稿变成决议和行动负责人。二是<em>状态报告</em>：把 Jira 导出粘进去，让它生成一段给干系人看的文字——现在五分钟，以前半小时。三是例行客户更新的<em>邮件起草</em>——发送前我一定会重写语气。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Good — mine is comms drafting too: incident updates, stakeholder emails, the weekly ops review deck outline. Now the honest part. Tom, you said it missed a boundary case. <em>How do we stop "the assistant looked right" from becoming "the assistant was right"?</em></span><span class="cn">好——我这边也是沟通起草：事故通报、干系人邮件、周度运营评审的大纲。现在说诚实的部分。Tom，你说它漏了边界用例。<em>我们怎么防止"助手看起来是对的"变成"助手就是对的"？</em></span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">Assume it's wrong until the tests say otherwise. My rule is simple: <em>if I can't verify it, I don't ship it.</em> Generated code gets the same review bar as mine — maybe slightly higher, because it fails confidently.</span><span class="cn">在测试证明之前，默认它是错的。我的规则很简单：<em>不能验证的东西就不上线。</em>生成的代码用和我一样的评审标准——甚至略高一点，因为它错起来也错得理直气壮。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Same principle on my side: <em>AI drafts, human owns.</em> The assistant is a drafting engine, not an authority. Accountability doesn't move just because the first draft came from a model.</span><span class="cn">我这边是同一个原则：<em>AI 起草，人来负责。</em>助手是起草引擎，不是权威机构。责任不会因为初稿出自模型就发生转移。</span></span>
+            </div>
+        </div>
+
+        <h3>🕐 9:55 AM HKT — Etiquette and Guardrails 数据礼仪与护栏</h3>
+        <div class="dialogue-block">
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Now the guardrails, because one bad paste can undo a year of trust. House rules: <em>approved enterprise tools only</em>, and <em>nothing client-related goes into public models</em> — no account numbers, no customer names, no unmasked logs. If the tool isn't on the approved list, it doesn't touch bank work.</span><span class="cn">现在说护栏，因为一次糟糕的粘贴就能毁掉一年的信任。组内规矩：<em>只用获批的企业工具</em>，而且<em>任何客户相关的内容都不进公共模型</em>——账号、客户姓名、未脱敏日志都不行。不在获批清单上的工具，不碰银行的工作。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Priya (Ops Interface):</span>
+                <span class="text"><span class="en">Question on that — <em>what about production logs for debugging?</em> Half the time the answer is in a stack trace.</span><span class="cn">追问一句——<em>调试用的生产日志怎么办？</em>很多时候答案就在堆栈里。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">Two acceptable paths: <em>redact before you paste, or use the on-prem instance.</em> Strip identifiers, mask account data, drop customer names — then a stack trace is fine. If redaction is awkward, the on-prem assistant exists precisely for that; it's slower, but it never leaves the bank.</span><span class="cn">两条可接受的路径：<em>先脱敏再粘贴，或者用本地化部署实例。</em>去掉标识符、掩掉账户数据、删掉客户姓名——这样堆栈就可以用。如果脱敏太麻烦，本地部署的助手就是为这种场景准备的；它慢一点，但数据永远不出银行。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Tom (Senior Engineer):</span>
+                <span class="text"><span class="en">One more from the review side: <em>attribution.</em> If a section of a doc or a test suite was AI-generated, label it in the PR description. Reviewers deserve to know which paragraphs to press on.</span><span class="cn">评审侧再补一条：<em>标注。</em>文档或测试里如果有 AI 生成的部分，在 PR 描述里标出来。评审者有权知道哪几段值得多敲打。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Wei (FDE):</span>
+                <span class="text"><span class="en">And let's write this down — I'll draft an <strong>"approved scenarios" page</strong> on Confluence: which tools for which tasks, redaction rules, labelling rules. One page, linked from the team README. If it's not written, it isn't policy; it's folklore.</span><span class="cn">把这些写下来——我来起草 Confluence 上的<strong>"获批场景"页</strong>：什么任务用什么工具、脱敏规则、标注规则。一页纸，挂在团队 README 上。不落纸面的不算政策，只能算口口相传的传说。</span></span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Sarah (Delivery Manager):</span>
+                <span class="text"><span class="en">Approved. I'll track adoption in the monthly review, and Wei — you're running the thirty-minute <em>prompt patterns</em> session next week, so the library starts with more than good intentions.</span><span class="cn">同意。推广度我放到月度评审里跟踪。另外 Wei——下周三十分钟的<em>提示词模式</em>分享你来主持，这样提示词库就不是只有良好愿望。</span></span>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-title">📋 AI Usage Etiquette Card AI 使用礼仪卡片</div>
+            <ul>
+                <li><strong>Tool:</strong> approved enterprise tools only — check the list before the first paste. — 工具：只用获批企业工具——第一次粘贴前先查清单。</li>
+                <li><strong>Data:</strong> redact before you paste, or use the on-prem instance. — 数据：先脱敏再粘贴，或用本地化部署实例。</li>
+                <li><strong>Labelling:</strong> mark AI-generated sections in PRs and docs. — 标注：PR 和文档里标明 AI 生成部分。</li>
+                <li><strong>Ownership:</strong> AI drafts, human owns — accountability never transfers to the model. — 责任：AI 起草，人来负责——责任不会转移给模型。</li>
+                <li><strong>Verification:</strong> if you can't verify it, don't ship it. — 验证：不能验证的东西就不上线。</li>
+            </ul>
+            <p>Five lines — if a teammate can only remember one, make it "AI drafts, human owns." 五行——如果队友只能记住一句，那就是"AI 起草，人来负责"。</p>
+        </div>
+    </section>
+
+    <!-- Translation -->
+    <section class="article-section">
+        <h2>3. Full Chinese Translation 对话完整中文翻译</h2>
+        <div class="translation-block">
+            <div class="label">🀄 完整中文翻译 · Full Chinese Translation</div>
+            <p><strong>9:30 工作流圆桌 —</strong> Sarah：今天只有一个议题：每人一个真实的 AI 工作流——不谈愿景。工具、任务、护栏。每人九十秒，"我用 AI 写代码"不算——那是星座运势，不是工作流。Tom：行。我用编码助手做单元测试脚手架——它根据方法签名生成表驱动测试，我像审普通代码一样审它的 diff。护栏：它负责起草测试，diff 的责任还是在我。上个月它漏了一个空值边界，这正是它没有签字权的原因。Wei：两个。第一，代码评审准备：开 PR 之前，我把 diff 粘进获批的助手，让它列一份风险清单——并发、错误处理、边界。它是个初级结对程序员，没有签字权，但它把无聊的部分先抓出来，让评审能把时间花在设计上。第二，翻译遗留脚本：我在把老的 shell 作业转成带文档的 Python——助手做第一遍，我逐条命令对照原始行为做核验。Priya：运营侧有三件。一是会议纪要：征得同意后把录音交给获批工具，把转写稿变成决议和行动负责人。二是状态报告：把 Jira 导出粘进去，让它生成一段给干系人看的文字——现在五分钟，以前半小时。三是例行客户更新的邮件起草——发送前我一定会重写语气。Sarah：好——我这边也是沟通起草：事故通报、干系人邮件、周度运营评审的大纲。现在说诚实的部分。Tom，你说它漏了边界用例。我们怎么防止"助手看起来是对的"变成"助手就是对的"？Tom：在测试证明之前，默认它是错的。我的规则很简单：不能验证的东西就不上线。生成的代码用和我一样的评审标准——甚至略高一点，因为它错起来也错得理直气壮。Wei：我这边是同一个原则：AI 起草，人来负责。助手是起草引擎，不是权威机构。责任不会因为初稿出自模型就发生转移。</p>
+            <p><strong>9:55 数据礼仪与护栏 —</strong> Sarah：现在说护栏，因为一次糟糕的粘贴就能毁掉一年的信任。组内规矩：只用获批的企业工具，而且任何客户相关的内容都不进公共模型——账号、客户姓名、未脱敏日志都不行。不在获批清单上的工具，不碰银行的工作。Priya：追问一句——调试用的生产日志怎么办？很多时候答案就在堆栈里。Wei：两条可接受的路径：先脱敏再粘贴，或者用本地化部署实例。去掉标识符、掩掉账户数据、删掉客户姓名——这样堆栈就可以用。如果脱敏太麻烦，本地部署的助手就是为这种场景准备的；它慢一点，但数据永远不出银行。Tom：评审侧再补一条：标注。文档或测试里如果有 AI 生成的部分，在 PR 描述里标出来。评审者有权知道哪几段值得多敲打。Wei：把这些写下来——我来起草 Confluence 上的"获批场景"页：什么任务用什么工具、脱敏规则、标注规则。一页纸，挂在团队 README 上。不落纸面的不算政策，只能算口口相传的传说。Sarah：同意。推广度我放到月度评审里跟踪。另外 Wei——下周三十分钟的提示词模式分享你来主持，这样提示词库就不是只有良好愿望。</p>
+        </div>
+    </section>
+
+    <!-- Key Phrases -->
+    <section class="article-section">
+        <h2>4. Key Phrases 关键句型</h2>
+        <ul class="phrase-list">
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>One real AI workflow each — not aspirations.</em></span>
+                <span class="chinese">每人一个真实的 AI 工作流——不谈愿景。</span>
+                <span class="note">"Not aspirations" fences off the vague answers before they start. Use it when you want artefacts (tool, task, guardrail), not enthusiasm.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>It drafts the tests; I still own the diff.</em></span>
+                <span class="chinese">它负责起草测试，diff 的责任还是在我。</span>
+                <span class="note">The ownership formula for AI-assisted code. "I still own X" is the sentence auditors and reviewers want to hear — it keeps accountability human.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>AI drafts, human owns.</em></span>
+                <span class="chinese">AI 起草，人来负责。</span>
+                <span class="note">Four words that compress the whole policy. Repeat it until the team finishes the sentence for you — that's when it's culture, not a slide.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>I prep for code review by asking it for a risk list.</em></span>
+                <span class="chinese">我让它列风险清单来准备代码评审。</span>
+                <span class="note">"Risk list" turns a vague "help me review" into a scoped request. Asking for risks (concurrency, error handling, boundaries) is more useful than asking "any problems?"</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Nothing client-related goes into public models.</em></span>
+                <span class="chinese">任何客户相关的内容都不进公共模型。</span>
+                <span class="note">Absolute phrasing on purpose. Policy lines need to be memorable and unambiguous — "try to avoid" is how incidents get born.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag red">FORMAL</span> <em>Approved enterprise tools only — if it's not on the list, it doesn't touch bank work.</em></span>
+                <span class="chinese">只用获批的企业工具——不在清单上，就不碰银行的工作。</span>
+                <span class="note">The tool rule paired with its consequence. "Doesn't touch bank work" draws a hard boundary that leaves no room for "just this once".</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Redact before you paste, or use the on-prem instance.</em></span>
+                <span class="chinese">先脱敏再粘贴，或者用本地化部署实例。</span>
+                <span class="note">Always give the compliant path, not just the ban. Two options make the rule easy to follow; one prohibition makes it easy to resent.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>Label anything AI-generated so reviewers know where to press.</em></span>
+                <span class="chinese">给 AI 生成的内容加标注，让评审知道该重点看哪里。</span>
+                <span class="note">"Where to press" frames labelling as helping reviewers, not confessing a sin — which is why this version gets adopted more readily than "declare your AI usage".</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag gold">CASUAL</span> <em>The assistant is a junior pair programmer, not a sign-off.</em></span>
+                <span class="chinese">助手是个初级结对程序员，不是签字人。</span>
+                <span class="note">A metaphor that sets seniority expectations perfectly: valuable, fast, and never the last word. Metaphors stick better than policy numbers.</span>
+            </li>
+            <li>
+                <span class="english"><span class="tag">CORE</span> <em>If you can't verify it, don't ship it.</em></span>
+                <span class="chinese">不能验证的东西就不要上线。</span>
+                <span class="note">The verification rule in imperative form. Short, symmetrical, quotable — the kind of sentence a team can adopt as a checklist item.</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Vocabulary -->
+    <section class="article-section">
+        <h2>5. Vocabulary 词汇表</h2>
+        <ul class="vocab-list">
+            <li><strong>Coding assistant</strong> n. 编码助手 An AI pair-programmer embedded in the IDE: generates code, tests and explanations on request. 例句: <em>The coding assistant wrote the first draft; Tom rewrote the error handling.</em></li>
+            <li><strong>Code review</strong> n. 代码评审 The gate where teammates examine a diff before merge — AI can prep it, humans decide it. 例句: <em>Her risk list made the code review twice as fast.</em></li>
+            <li><strong>Unit test</strong> n. 单元测试 A small automated test for one unit of behaviour; a favourite AI task, always human-verified. 例句: <em>The generated unit tests missed the null boundary — classic.</em></li>
+            <li><strong>Meeting summary</strong> n. 会议纪要 A structured digest of a meeting: decisions, owners, deadlines. 例句: <em>The meeting summary went out before the attendees reached their desks.</em></li>
+            <li><strong>Status report</strong> n. 状态报告 A periodic progress note for stakeholders, often drafted from Jira or ticket data. 例句: <em>He drafts the status report from the board and edits for tone.</em></li>
+            <li><strong>Redaction</strong> n. 脱敏 Removing or masking sensitive fields (names, accounts, IDs) before data leaves a controlled environment. 例句: <em>Redaction took two minutes with the masking script — worth every second.</em></li>
+            <li><strong>Enterprise toolchain</strong> n. 企业工具链 The bank-approved set of tools, including sanctioned AI assistants. 例句: <em>Everything in this repo was built inside the enterprise toolchain.</em></li>
+            <li><strong>Data classification</strong> n. 数据分级 Labels (public / internal / confidential / restricted) that decide where data may travel. 例句: <em>Check the data classification before you paste anything anywhere.</em></li>
+            <li><strong>Prompt</strong> n. 提示词 The text you give a model to get a result — quality in, quality out. 例句: <em>A vague prompt gets you a horoscope, not a workflow.</em></li>
+            <li><strong>Hallucination</strong> n. 幻觉 When a model produces confident but false content — invented fields, fake citations. 例句: <em>The summary hallucinated an approval that never happened; that's why we verify.</em></li>
+            <li><strong>Attribution / labelling</strong> n. 标注 Marking which content was AI-generated so reviewers know where to look harder. 例句: <em>Attribution in the PR description is team policy now.</em></li>
+            <li><strong>On-prem instance</strong> n. 本地化部署实例 An AI service deployed inside the bank's own infrastructure — data never leaves. 例句: <em>Unredacted logs go to the on-prem instance, nowhere else.</em></li>
+        </ul>
+    </section>
+
+    <!-- Grammar Notes -->
+    <section class="article-section">
+        <h2>6. Grammar Notes 语法点</h2>
+
+        <h3>① Present perfect continuous for habits "I've been using…" 用现在完成进行时谈习惯</h3>
+        <p>
+            When sharing workflows, the natural tense is <strong>present perfect continuous</strong>:
+            <em>I've been using the assistant for unit-test scaffolding for two months.</em> It says
+            "ongoing habit with observable results", which is stronger evidence than <em>I use it</em> —
+            and softer than <em>I used it once</em>, which invites the question "and then you stopped?".
+        </p>
+        <p>分享工作流时最自然的时态是<strong>现在完成进行时</strong>：<em>I've been using the assistant for two months.</em>它表示"持续的习惯且可观察结果"，比 <em>I use it</em> 更有证据感，也比 <em>I used it once</em> 安全——后者会引出"那你后来为什么不用了？"。</p>
+
+        <h3>② Imperatives for policy lines 政策句用祈使句</h3>
+        <p>
+            Policy statements work best as <strong>bare imperatives</strong>: <em>Redact before you paste.
+            Label anything AI-generated. If you can't verify it, don't ship it.</em> No "we would suggest"
+            or "it might be better to" — guardrails lose force in the conditional. The politeness lives in
+            the surrounding sentences, not in the rule itself.
+        </p>
+        <p>政策句最好用<strong>光杆祈使句</strong>：<em>Redact before you paste. Label anything AI-generated.</em>不要"we would suggest"或"it might be better to"——护栏一旦套上虚拟语气就失去了力度。礼貌放在规则前后的句子里，而不是规则本身。</p>
+
+        <h3>③ "X, not Y" contrast framing "X，而不是 Y" 对比框架</h3>
+        <p>
+            English loves the <strong>X, not Y</strong> frame for setting expectations: <em>a horoscope,
+            not a workflow; a junior pair programmer, not a sign-off; a drafting engine, not an
+            authority.</em> It corrects the record in one breath and needs no arguing. Keep Y short —
+            the punch lives in what you deny, so deny it in two words or fewer.
+        </p>
+        <p>英语里"X, not Y"框架是设定预期的利器：<em>a horoscope, not a workflow; a junior pair programmer, not a sign-off.</em>一口气纠正认知，无需争论。Y 要短——力度在你否定的部分，两个字以内完成否定。</p>
+    </section>
+
+    <!-- Cultural Tips -->
+    <section class="article-section">
+        <h2>7. Cultural Tips 文化 / 职场 Tips</h2>
+        <div class="tip-box">
+            <div class="tip-title">🚨 Sharing Workflows Is a Trust Move, Not a Bragging Contest</div>
+            <p>
+                In HSBC team culture, the huddle round-robin works because it is <strong>specific and
+                symmetric</strong>: everyone gives one workflow, including the manager. Notice Sarah shares
+                hers too — a manager who only audits but never shares turns the session into inspection.
+                And notice the honesty norm: Tom volunteers that the assistant <em>missed a boundary
+                case</em>. Admitting tool failure openly is what makes the team believe the successes.
+            </p>
+        </div>
+        <div class="warning-box">
+            <div class="title">⚠️ The Data Line Is Not a Debate</div>
+            <ul>
+                <li><strong>One bad paste can undo a year of trust</strong> — treat every prompt box as external until proven internal.</li>
+                <li><strong>"Just the stack trace" is not an exception.</strong> Stack traces contain identifiers; redact first or go on-prem.</li>
+                <li><strong>When unsure of classification, ask — don't guess.</strong> "I wasn't sure" is a recoverable sentence after you ask; "I assumed" is not, after you paste.</li>
+            </ul>
+        </div>
+        <div class="success-box">
+            <div class="title">✅ Write the Folklore Down</div>
+            <p>
+                Wei's closing line — <em>"if it's not written, it isn't policy; it's folklore"</em> — is the
+                cultural key of this article. Teams run on unwritten rules until a new joiner breaks one.
+                A one-page Confluence note (approved tools, redaction rules, labelling rules) converts
+                good intentions into something auditable, and gives every future debate a place to point.
+            </p>
+        </div>
+    </section>
+
+    <!-- Practice -->
+    <section class="article-section">
+        <h2>8. Practice 练习题</h2>
+        <div class="practice-block">
+            <div class="practice-title">✍️ Practice Drills</div>
+
+            <div class="practice-item">
+                <div class="question">Q1. Translate the workflow share into structured English</div>
+                <p>把下面的中文工作流分享翻译成圆桌用的英文（工具 / 任务 / 护栏三拍）：</p>
+                <p>"工具：获批的编码助手。任务：把老系统里的 shell 对账脚本翻译成带文档的 Python，助手做第一遍，我逐条核验。护栏：AI 起草，人来负责——不能验证的就不上线。"</p>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    "<strong>Tool:</strong> the approved coding assistant.<br>
+                    <strong>Task:</strong> translating our legacy reconciliation shell scripts into documented Python — the assistant does the first pass, and I verify every command against the original behaviour.<br>
+                    <strong>Guardrail:</strong> AI drafts, human owns — <em>if I can't verify it, I don't ship it.</em>"
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q2. Spot the strongest response — "Can I paste this production log into the public assistant?"</div>
+                <p>一位同事想粘贴生产日志调试。哪个回答最专业？</p>
+                <ol>
+                    <li>"Sure, everyone does it — just don't include the customer's name."</li>
+                    <li>"Never paste anything anywhere, it's all too risky."</li>
+                    <li>"Redact it first — strip identifiers and mask account data — or use the on-prem instance. If redaction is awkward, on-prem is the safe path."</li>
+                    <li>"Ask the client's permission first."</li>
+                </ol>
+                <button class="answer-toggle">Show Answer</button>
+                <div class="answer">
+                    <p>③ is the strongest. It gives a <strong>compliant path</strong>, not just a ban: redact-then-paste, or the on-prem instance for awkward cases. ① normalises the risk — identifiers hide in more fields than names. ② bans everything, which teams quietly ignore by Wednesday. ④ misplaces the decision: client permission doesn't override your own firm's data policy. The professional pattern is always <em>prohibit + provide the safe route</em>.</p>
+                </div>
+            </div>
+
+            <div class="practice-item">
+                <div class="question">Q3. Your turn — present one real workflow in 90 seconds</div>
+                <p>准备你自己的 90 秒工作流分享：工具、任务、护栏，并至少使用本课 Key Phrases 中的 3 个句型。</p>
+                <button class="answer-toggle">Sample Answer</button>
+                <div class="answer">
+                    <p>"My workflow: meeting summaries for the ops review. <strong>Tool:</strong> the approved enterprise transcription tool only — with participant consent, which I collect at the start of the call. <strong>Task:</strong> I turn the transcript into a decisions-and-actions digest — every action gets an owner and a date — and I draft the stakeholder paragraph from it. Used to take half an hour per meeting; now it's five minutes of editing. <strong>Guardrail:</strong> <em>AI drafts, human owns</em> — I read every line before it goes out, because a summary that <em>hallucinates</em> a decision is worse than no summary at all. And anything client-related stays out of public models: <em>redact before you paste, or use the on-prem instance.</em>"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toolkit -->
+    <section class="article-section">
+        <h2>9. The Team's AI Etiquette Checklist 团队 AI 使用礼仪清单</h2>
+        <p>
+            The output of a usage huddle should be one artefact: a one-page etiquette page on Confluence.
+            Wei's structure works for any team — copy the headings, fill in your own tools.
+        </p>
+        <p>
+            使用圆桌会的产出物应该是一份文档：Confluence 上的一页礼仪页。Wei 的结构任何团队都适用——
+            抄标题，填上你们自己的工具。
+        </p>
+        <ol>
+            <li>
+                <strong>Approved tools 获批工具</strong> — List each sanctioned assistant with its intended
+                scope. One line each; link the approval record. 逐条列出每个获批助手及其适用范围，附审批记录链接。
+            </li>
+            <li>
+                <strong>Redaction rules 脱敏规则</strong> — What to strip before pasting (identifiers,
+                account data, names), and the fallback: on-prem instance. 粘贴前要去掉什么（标识符、账户数据、姓名），以及兜底方案：本地化部署实例。
+            </li>
+            <li>
+                <strong>Labelling rules 标注规则</strong> — AI-generated sections get marked in PRs and
+                documents; reviewers know where to press. PR 和文档中标注 AI 生成部分；评审者据此分配注意力。
+            </li>
+            <li>
+                <strong>Ownership line 责任声明</strong> — One sentence, prominent: <em>AI drafts, human
+                owns.</em> Accountability never transfers to a model. 一句话、放显眼处：<em>AI 起草，人来负责。</em>责任不转移给模型。
+            </li>
+            <li>
+                <strong>Escalation path 升级路径</strong> — Unsure about classification? Ask the named
+                owner before pasting, not after. 不确定数据分级？粘贴前问具名负责人，而不是粘贴之后。
+            </li>
+        </ol>
+        <div class="tip-box">
+            <div class="tip-title">📌 If It's Not Written, It's Folklore 不落纸面就是传说</div>
+            <p>
+                Rules that live in chat history get rediscovered — or broken — by every new joiner. One
+                linked page beats a dozen reminders, and it gives the monthly usage review something
+                concrete to audit against.
+            </p>
+            <p>
+                只活在聊天记录里的规则，会被每一个新人重新发现——或者重新打破。一页挂了链接的文档胜过十次提醒，
+                也让月度使用评审有据可查。
+            </p>
+        </div>
+    </section>
+
+    <!-- Article Navigation -->
+    <section class="article-nav">
+        <a href="01-fde-role-and-first-sync.html">
+            <span class="label">← Previous</span>
+            <span class="title">1 · The FDE Role and First Team Sync</span>
+        </a>
+        <a class="next" href="03-ai-use-case-brainstorm.html">
+            <span class="label">Next Article →</span>
+            <span class="title">3 · AI Use Case Brainstorm for Bank Operations</span>
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 IT English Learning System · Built for HSBC IT Professionals</p>
+    </div>
+</footer>
+<script src="../../assets/js/common.js" defer></script>
+<script src="../../assets/js/ai-config.js" defer></script>
+<script src="../../assets/js/ai-reader.js" defer></script>
+</body>
+</html>
